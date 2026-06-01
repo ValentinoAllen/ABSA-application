@@ -1,0 +1,6 @@
+aspect,task,svm_v1 (ternary),svm_v2 (adaptive),lr (adaptive)
+kualitas_produk,ternary,0.5792,0.5792,0.6853
+harga,ternary,0.5833,0.5833,0.502
+pengiriman,binary,0.8211,0.8542,0.9251
+layanan_penjual,binary,0.6175,0.958,0.9368
+kemasan,binary,0.6044,0.9226,0.8831

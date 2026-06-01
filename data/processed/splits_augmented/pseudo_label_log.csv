@@ -1,0 +1,6 @@
+aspect,threshold,aggregation,n_candidate,n_agree,n_conf,n_accepted,n_pos,n_neg,n_neu
+kualitas_produk,0.85,max,2813,2431,1881,1802,872,930,0
+harga,0.8,max,2813,2365,122,122,107,15,0
+pengiriman,0.85,min,2813,2538,85,85,77,8,0
+layanan_penjual,0.85,min,2813,2538,726,726,382,344,0
+kemasan,0.85,min,2813,2561,634,634,395,239,0

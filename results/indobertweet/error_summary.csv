@@ -1,0 +1,6 @@
+aspect,n_test,n_errors,error_rate,polar_reversal,pct_polar_of_errors,neutral_confusion,other
+kualitas_produk,161,19,0.11801242236024845,12,0.631578947368421,7,0
+harga,10,4,0.4,1,0.25,3,0
+pengiriman,46,6,0.13043478260869565,6,1.0,0,0
+layanan_penjual,58,3,0.05172413793103448,3,1.0,0,0
+kemasan,26,0,0.0,0,,0,0

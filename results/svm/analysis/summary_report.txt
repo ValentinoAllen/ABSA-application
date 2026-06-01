@@ -1,0 +1,90 @@
+=================================================================
+LAPORAN ANALISIS — MODEL 1: TF-IDF + SVM (RBF)
+COMP6885001 Natural Language Processing
+=================================================================
+
+─────────────────────────────────────────────────────────────────
+ASPEK: KUALITAS PRODUK
+─────────────────────────────────────────────────────────────────
+  n_test      : 164
+  Macro F1    : 0.5792
+  n_errors    : 24 (14.6%)
+
+  Kelas         Precision   Recall       F1   Support
+  ────────────────────────────────────────────────────
+  Negatif          0.8387   0.9176   0.8764        85
+  Netral           0.0000   0.0000   0.0000         6
+  Positif          0.8732   0.8493   0.8611        73
+
+─────────────────────────────────────────────────────────────────
+ASPEK: HARGA
+─────────────────────────────────────────────────────────────────
+  n_test      : 13
+  Macro F1    : 0.5833
+  n_errors    : 4 (30.8%)
+
+  Kelas         Precision   Recall       F1   Support
+  ────────────────────────────────────────────────────
+  Negatif          1.0000   1.0000   1.0000         3
+  Netral           0.0000   0.0000   0.0000         2
+  Positif          0.7500   0.7500   0.7500         8
+
+─────────────────────────────────────────────────────────────────
+ASPEK: PENGIRIMAN
+─────────────────────────────────────────────────────────────────
+  n_test      : 42
+  Macro F1    : 0.8211
+  n_errors    : 7 (16.7%)
+
+  Kelas         Precision   Recall       F1   Support
+  ────────────────────────────────────────────────────
+  Negatif          0.8000   0.7500   0.7742        16
+  Positif          0.8519   0.8846   0.8679        26
+
+─────────────────────────────────────────────────────────────────
+ASPEK: LAYANAN PENJUAL
+─────────────────────────────────────────────────────────────────
+  n_test      : 49
+  Macro F1    : 0.6175
+  n_errors    : 4 (8.2%)
+
+  Kelas         Precision   Recall       F1   Support
+  ────────────────────────────────────────────────────
+  Negatif          0.9259   0.9615   0.9434        26
+  Netral           0.0000   0.0000   0.0000         1
+  Positif          0.9091   0.9091   0.9091        22
+
+─────────────────────────────────────────────────────────────────
+ASPEK: KEMASAN
+─────────────────────────────────────────────────────────────────
+  n_test      : 27
+  Macro F1    : 0.6044
+  n_errors    : 3 (11.1%)
+
+  Kelas         Precision   Recall       F1   Support
+  ────────────────────────────────────────────────────
+  Negatif          1.0000   0.8462   0.9167        13
+  Netral           0.0000   0.0000   0.0000         1
+  Positif          0.8125   1.0000   0.8966        13
+
+=================================================================
+RATA-RATA MACRO F1 (TEST) : 0.6411
+TARGET PROPOSAL           : ≥ 0.75
+STATUS                    : ⚠️  BELUM TERCAPAI — BERT diperlukan
+
+─────────────────────────────────────────────────────────────────
+TEMUAN UTAMA UNTUK LAPORAN:
+─────────────────────────────────────────────────────────────────
+1. Neutral F1 = 0.00 di hampir semua aspek — kelas minority
+   tidak dapat dipelajari oleh SVM berbasis TF-IDF.
+2. Pengiriman mencapai F1 tertinggi (0.82) karena aspek ini
+   umumnya diekspresikan dengan kata kunci eksplisit (cepat,
+   lambat, telat) yang mudah ditangkap TF-IDF.
+3. Gap Val F1 vs Test F1 besar (hingga 0.42) — indikasi
+   model sensitif terhadap distribusi kosakata; val set kecil
+   (13–162 sampel) membuat F1=1.0 bisa terjadi secara random.
+4. Harga memiliki n_test=13 — hasil F1 tidak reliabel secara
+   statistik; interpretasi harus disertai catatan limitasi.
+5. SMOTE gagal untuk aspek dengan kelas netral=1 sampel
+   (pengiriman, layanan penjual) — class_weight='balanced'
+   digunakan sebagai pengganti.

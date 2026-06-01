@@ -1,0 +1,32 @@
+# Virtual environment
+.venv/
+
+# Data files (too large for git)
+data/raw/
+data/processed/*.csv
+data/processed/*.json
+
+# Secrets
+.env
+kaggle.json
+*.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Models (too large)
+models/
+*.bin
+*.pt
+*.pth
+*.safetensors

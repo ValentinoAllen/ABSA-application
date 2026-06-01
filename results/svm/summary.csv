@@ -1,0 +1,6 @@
+Aspek,Macro F1,Neg F1,Neu F1,Pos F1,n_test
+kualitas_produk,0.5792,0.8764,0.0,0.8611,164
+harga,0.5833,1.0,0.0,0.75,13
+pengiriman,0.8211,0.7742,-,0.8679,42
+layanan_penjual,0.6175,0.9434,0.0,0.9091,49
+kemasan,0.6044,0.9167,0.0,0.8966,27

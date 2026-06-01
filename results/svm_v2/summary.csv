@@ -1,0 +1,6 @@
+Aspek,Task,n_test,Macro F1,Micro F1,Macro Precision,Macro Recall
+kualitas_produk,ternary,164,0.5792,0.8537,0.5706,0.589
+harga,ternary,13,0.5833,0.6923,0.5833,0.5833
+pengiriman,binary,42,0.8542,0.8571,0.8523,0.8726
+layanan_penjual,binary,48,0.958,0.9583,0.958,0.958
+kemasan,binary,26,0.9226,0.9231,0.9333,0.9231

@@ -1,0 +1,31 @@
+aspect,class,feature,mean_tfidf
+pengiriman,negative,pengiriman,0.07189241452545028
+pengiriman,negative,lama,0.07115348913054714
+pengiriman,negative,barang,0.055091886279286274
+pengiriman,negative,tidak,0.052383919220789096
+pengiriman,negative,tapi,0.04609116013344228
+pengiriman,negative,yang,0.036362070763466814
+pengiriman,negative,di,0.034464469905386506
+pengiriman,negative,hari,0.03410177813755011
+pengiriman,negative,sudah,0.03151372821654923
+pengiriman,negative,sampai,0.030600059462875376
+pengiriman,negative,agak,0.030035626892046825
+pengiriman,negative,dan,0.029383248008610214
+pengiriman,negative,saya,0.02911026780822394
+pengiriman,negative,kurir,0.028455219212213136
+pengiriman,negative,dari,0.02695968492490485
+pengiriman,positive,cepat,0.1105203343570146
+pengiriman,positive,pengiriman cepat,0.07053728596490433
+pengiriman,positive,pengiriman,0.06712753630570352
+pengiriman,positive,sesuai,0.0574092027373107
+pengiriman,positive,barang,0.05086830115675101
+pengiriman,positive,dan,0.04831916602530381
+pengiriman,positive,bagus,0.04020257267780885
+pengiriman,positive,sampai,0.04004510502862544
+pengiriman,positive,produk,0.03838429420116446
+pengiriman,positive,kemasan,0.03828956393994218
+pengiriman,positive,kasih,0.03728627373068105
+pengiriman,positive,terima,0.03655309006839029
+pengiriman,positive,penjual,0.035523583398108
+pengiriman,positive,terima kasih,0.035079778780134026
+pengiriman,positive,sudah,0.03506172219208812

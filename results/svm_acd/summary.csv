@@ -1,0 +1,6 @@
+aspect,task,acd_macro_f1,mentioned_precision,mentioned_recall,recall_explicit,recall_implicit,asc_macro_f1,combined
+kualitas_produk,ternary,0.6782,0.8068,0.882,0.8675,0.8974,0.5255,0.6019
+harga,ternary,0.862,0.8333,0.6667,0.7,0.6,0.2456,0.5538
+pengiriman,binary,0.7685,0.8077,0.4884,0.5556,0.375,0.5594,0.664
+layanan_penjual,binary,0.7787,0.7667,0.5349,0.6296,0.375,0.6667,0.7227
+kemasan,binary,0.728,1.0,0.3333,0.3889,0.2222,0.3692,0.5486

@@ -1,0 +1,6 @@
+aspect,lr_task,svm_test_macro_f1,lr_test_macro_f1,delta_lr_minus_svm
+kualitas_produk,ternary,0.5792,0.6853,0.1061
+harga,ternary,0.5833,0.502,-0.0813
+pengiriman,binary,0.8211,0.9251,0.104
+layanan_penjual,binary,0.6175,0.9368,0.3193
+kemasan,binary,0.6044,0.8831,0.2787

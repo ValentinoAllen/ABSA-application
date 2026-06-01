@@ -1,0 +1,46 @@
+aspect,class,feature,mean_tfidf
+kualitas_produk,negative,tidak,0.05997281030226493
+kualitas_produk,negative,yang,0.040552297849302185
+kualitas_produk,negative,di,0.03046279686114325
+kualitas_produk,negative,nya,0.02960637879150531
+kualitas_produk,negative,kurang,0.02891029394318577
+kualitas_produk,negative,sudah,0.02860208829065376
+kualitas_produk,negative,barang,0.027010928752086622
+kualitas_produk,negative,tapi,0.0263152580381674
+kualitas_produk,negative,bisa,0.025060204631948246
+kualitas_produk,negative,ada,0.024630727392304496
+kualitas_produk,negative,saya,0.020451855091295865
+kualitas_produk,negative,dan,0.018221508418168837
+kualitas_produk,negative,ini,0.017861388567628245
+kualitas_produk,negative,tidak bisa,0.01765543327689643
+kualitas_produk,negative,sesuai,0.01695432866880342
+kualitas_produk,neutral,sesuai,0.06687211892534438
+kualitas_produk,neutral,tapi,0.059241076661427375
+kualitas_produk,neutral,barang,0.056211404653590404
+kualitas_produk,neutral,lumayan,0.046674392511398446
+kualitas_produk,neutral,barang sesuai,0.041566868956398176
+kualitas_produk,neutral,blom,0.040989977188968754
+kualitas_produk,neutral,dicoba,0.038168734718135915
+kualitas_produk,neutral,baik,0.036829419011513494
+kualitas_produk,neutral,oke,0.03386016569544658
+kualitas_produk,neutral,yang,0.03246481227208137
+kualitas_produk,neutral,produk,0.032355821445581336
+kualitas_produk,neutral,lumayan sesuai,0.031542092436189856
+kualitas_produk,neutral,sedikit,0.029545714683586907
+kualitas_produk,neutral,cepat,0.02917542833431668
+kualitas_produk,neutral,kualitas sesuai,0.029172214172259642
+kualitas_produk,positive,sesuai,0.06534996024017428
+kualitas_produk,positive,bagus,0.06327206023755945
+kualitas_produk,positive,barang,0.05725258874840296
+kualitas_produk,positive,dan,0.04394899845837911
+kualitas_produk,positive,cepat,0.037559222515985285
+kualitas_produk,positive,dengan,0.03516538217262042
+kualitas_produk,positive,terima,0.03397100704296853
+kualitas_produk,positive,pengiriman,0.03219064603876654
+kualitas_produk,positive,sudah,0.0319249840765772
+kualitas_produk,positive,barang sesuai,0.03183308809808959
+kualitas_produk,positive,terima kasih,0.03158462867275778
+kualitas_produk,positive,kasih,0.031001734203522337
+kualitas_produk,positive,baik,0.030261244028805027
+kualitas_produk,positive,produk,0.030170765484089774
+kualitas_produk,positive,oke,0.02630770719565337

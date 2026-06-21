@@ -26,7 +26,7 @@ import os
 import json
 from pathlib import Path
 
-# ── Install dependencies jika belum ada ──────────────────────────────────────
+# Install dependencies jika belum ada
 import subprocess, sys
 
 def install(pkg):
@@ -43,7 +43,7 @@ except ImportError:
 
 from sklearn.model_selection import train_test_split
 
-# ── Konfigurasi ───────────────────────────────────────────────────────────────
+# Konfigurasi
 INPUT_FILE   = "data/annotated/annotated_results.xlsx"
 OUTPUT_DIR   = Path("data/processed")
 
@@ -72,7 +72,7 @@ AUXILIARY_SENTENCES = {
     "kemasan":         "Bagaimana kemasan produk ini?",
 }
 
-# ── IndoCollex Slang Dictionary ───────────────────────────────────────────────
+# IndoCollex Slang Dictionary
 # Subset kosakata slang e-commerce Indonesia paling umum
 # Source: IndoCollex (Wibowo et al., 2021) + tambahan domain e-commerce
 SLANG_DICT = {
@@ -148,7 +148,7 @@ SASTRAWI_OK = False
 # Untuk TF-IDF ABSA, normalisasi slang sudah cukup sebagai pengganti stemming.
 def stem(text):
     return text  # no-op: teks sudah cukup dinormalisasi via slang dict
-# ── Fungsi Preprocessing ──────────────────────────────────────────────────────
+# Fungsi Preprocessing
 
 def extract_emojis(text: str) -> str:
     """Ganti emoji dengan nama teks, karakter biasa tetap bergabung."""
@@ -179,37 +179,21 @@ def normalize_slang(text: str, slang_dict: dict) -> str:
     return " ".join(normalized)
 
 def clean_text(text: str) -> str:
-    """Pipeline cleaning lengkap."""
+    """Pipeline cleaning: lowercase, emoji ke token teks, hapus URL/mention/hashtag,
+    buang karakter non-alfanumerik, reduksi karakter berulang, normalisasi whitespace,
+    normalisasi slang, lalu stemming."""
     if not isinstance(text, str) or text.strip() == "":
         return ""
 
-    # 1. Lowercase
     text = text.lower()
-
-    # 2. Ekstrak emoji → token teks
     text = extract_emojis(text)
-
-    # 3. Hapus URL
     text = re.sub(r'https?://\S+|www\.\S+', '', text)
-
-    # 4. Hapus mention & hashtag
     text = re.sub(r'@\w+|#\w+', '', text)
-
-    # 5. Hapus karakter non-alfanumerik kecuali spasi
     text = re.sub(r'[^a-zA-Z0-9\s]', ' ', text)
-
-    # 6. Reduksi karakter berulang
     text = reduce_repeated_chars(text)
-
-    # 7. Normalisasi whitespace
     text = re.sub(r'\s+', ' ', text).strip()
-
-    # 8. Normalisasi slang
     text = normalize_slang(text, SLANG_DICT)
-
-    # 9. Stemming
     text = stem(text)
-
     return text
 
 # Nama publik yang dipakai aplikasi inferensi (absa_app/.../text_preprocessing.py
@@ -236,7 +220,7 @@ def stratified_split(df_in, stratify_col, seed=42):
     df_small  = df_in[strat_key.isin(small_keys)].copy()
 
     if len(small_keys) > 0:
-        print(f"  ⚠️  Kelas dengan sampel sedikit (fallback non-stratified): "
+        print(f"   Kelas dengan sampel sedikit (fallback non-stratified): "
               f"{list(small_keys)}")
 
     # Split normal dengan stratifikasi
@@ -277,17 +261,15 @@ def stratified_split(df_in, stratify_col, seed=42):
     return train, val, test
 
 
-# ══════════════════════════════════════════════════════════════════════════════
 # PIPELINE EKSEKUSI — hanya berjalan saat: python scripts/preprocessing.py
 # Meng-import modul ini TIDAK menjalankan apa pun di bawah ini.
-# ══════════════════════════════════════════════════════════════════════════════
 if __name__ == "__main__":
     # -- Stemmer banner (rule-based, Sastrawi dinonaktifkan) --
     print("Stemming dinonaktifkan — normalisasi slang digunakan sebagai pengganti")
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # ── Load Data ─────────────────────────────────────────────────────────────
+    # Load Data
     print(f"\n{'='*60}")
     print("PREPROCESSING PIPELINE — ABSA Indonesia")
     print(f"{'='*60}")
@@ -297,7 +279,7 @@ if __name__ == "__main__":
     print(f"Total baris loaded: {len(df)}")
     print(f"Kolom: {list(df.columns)}")
 
-    # ── Identifikasi Kolom Aspek ──────────────────────────────────────────────
+    # Identifikasi Kolom Aspek
     # Cari kolom sentimen per aspek di dataframe
     # Bisa berformat: 'kualitas_produk', 'sentimen_kualitas_produk', dll.
 
@@ -308,7 +290,7 @@ if __name__ == "__main__":
             # Pilih kolom yang paling spesifik (terpendek)
             aspect_col_map[asp] = min(candidates, key=len)
         else:
-            print(f"⚠️  Kolom untuk aspek '{asp}' tidak ditemukan!")
+            print(f" Kolom untuk aspek '{asp}' tidak ditemukan!")
 
     print(f"\nMapping kolom aspek:")
     for asp, col in aspect_col_map.items():
@@ -331,7 +313,7 @@ if __name__ == "__main__":
         if candidates:
             implicit_col_map[asp] = candidates[0]
 
-    # ── Cleaning ──────────────────────────────────────────────────────────────
+    # Cleaning
 
     print(f"\n{'─'*40}")
     print("Cleaning teks review...")
@@ -350,7 +332,7 @@ if __name__ == "__main__":
     sample_cols = [review_col, "review_clean"]
     print(df[sample_cols].head(5).to_string())
 
-    # ── Statistik Distribusi Label ────────────────────────────────────────────
+    # Statistik Distribusi Label
 
     print(f"\n{'─'*40}")
     print("Distribusi label per aspek:")
@@ -386,7 +368,7 @@ if __name__ == "__main__":
         json.dump(serializable, f, ensure_ascii=False, indent=2)
     print(f"\nStatistik disimpan: {stats_path}")
 
-    # ── Format 1: Flat (untuk SVM / Logistic Regression) ─────────────────────
+    # Format 1: Flat (untuk SVM / Logistic Regression)
     # Setiap baris = satu (review, aspek, sentimen)
     # Aspek NaN di-skip
 
@@ -426,7 +408,7 @@ if __name__ == "__main__":
     df_flat.to_csv(flat_path, index=False, encoding="utf-8-sig")
     print(f"\nDisimpan: {flat_path}")
 
-    # ── Format 2: Sentence-Pair (untuk IndoBERT / IndoBERTweet) ──────────────
+    # Format 2: Sentence-Pair (untuk IndoBERT / IndoBERTweet)
     # Setiap baris = (review + auxiliary_sentence, aspek, sentimen)
     # Auxiliary sentence: "Bagaimana {aspek} produk ini?"
 
@@ -467,7 +449,7 @@ if __name__ == "__main__":
     df_pair.to_csv(pair_path, index=False, encoding="utf-8-sig")
     print(f"Disimpan: {pair_path}")
 
-    # ── Train/Val/Test Split (70/15/15 stratified) ────────────────────────────
+    # Train/Val/Test Split (70/15/15 stratified)
 
     print(f"\n{'─'*40}")
     print("Membuat train/val/test split (70/15/15, stratified)...")
@@ -506,7 +488,7 @@ if __name__ == "__main__":
         )
         print(f"  Saved: {path}")
 
-    # ── Summary ───────────────────────────────────────────────────────────────
+    # Summary
 
     print(f"\n{'='*60}")
     print("PREPROCESSING SELESAI")

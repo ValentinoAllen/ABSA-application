@@ -1,0 +1,5 @@
+,pred_negative,pred_neutral,pred_positive,pred_tidak_disebut
+gold_negative,79,0,2,0
+gold_neutral,3,0,3,0
+gold_positive,20,0,54,0
+gold_tidak_disebut,43,0,20,0

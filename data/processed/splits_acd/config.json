@@ -1,0 +1,234 @@
+{
+  "generated_for": "ACD+ASC full (4-class, tidak_disebut)",
+  "seed": 42,
+  "split_strategy": "REUSE partisi review seed-42 lama (replikasi preprocessing.py) untuk pair & flat",
+  "label_space": [
+    "negative",
+    "neutral",
+    "positive",
+    "tidak_disebut"
+  ],
+  "binary_aspects": [
+    "kemasan",
+    "layanan_penjual",
+    "pengiriman"
+  ],
+  "ternary_aspects": [
+    "harga",
+    "kualitas_produk"
+  ],
+  "opsi_b": "mentioned-neutral di-drop utk aspek biner; tidak_disebut tetap utk semua aspek",
+  "n_reviews": 1496,
+  "rows": {
+    "pair_total": 7474,
+    "train_pair": 5240,
+    "val_pair": 1114,
+    "test_pair": 1120,
+    "train_flat": 5240,
+    "val_flat": 1114,
+    "test_flat": 1120
+  },
+  "leakage_check": {
+    "pair/review_original": {
+      "train_test": 0,
+      "train_val": 0,
+      "val_test": 0
+    },
+    "pair/sentence_a": {
+      "train_test": 0,
+      "train_val": 0,
+      "val_test": 0
+    },
+    "flat/review_original": {
+      "train_test": 0,
+      "train_val": 0,
+      "val_test": 0
+    },
+    "flat/review_clean": {
+      "train_test": 0,
+      "train_val": 0,
+      "val_test": 0
+    }
+  },
+  "reuse_old_partition_check": {
+    "train": {
+      "old_reviews": 948,
+      "new_mentioned_reviews": 948,
+      "intersection": 948,
+      "only_old": 0,
+      "only_new": 0
+    },
+    "val": {
+      "old_reviews": 198,
+      "new_mentioned_reviews": 198,
+      "intersection": 198,
+      "only_old": 0,
+      "only_new": 0
+    },
+    "test": {
+      "old_reviews": 207,
+      "new_mentioned_reviews": 207,
+      "intersection": 207,
+      "only_old": 0,
+      "only_new": 0
+    }
+  },
+  "label_distribution": {
+    "train": {
+      "kualitas_produk": {
+        "task": "ternary",
+        "positive": 335,
+        "negative": 406,
+        "neutral": 25,
+        "tidak_disebut": 283,
+        "mentioned": 766,
+        "implicit_in_mentioned": 386,
+        "total": 1049
+      },
+      "harga": {
+        "task": "ternary",
+        "positive": 38,
+        "negative": 15,
+        "neutral": 7,
+        "tidak_disebut": 989,
+        "mentioned": 60,
+        "implicit_in_mentioned": 20,
+        "total": 1049
+      },
+      "pengiriman": {
+        "task": "binary",
+        "positive": 116,
+        "negative": 76,
+        "neutral": 0,
+        "tidak_disebut": 856,
+        "mentioned": 192,
+        "implicit_in_mentioned": 66,
+        "total": 1048
+      },
+      "layanan_penjual": {
+        "task": "binary",
+        "positive": 98,
+        "negative": 120,
+        "neutral": 0,
+        "tidak_disebut": 830,
+        "mentioned": 218,
+        "implicit_in_mentioned": 102,
+        "total": 1048
+      },
+      "kemasan": {
+        "task": "binary",
+        "positive": 63,
+        "negative": 60,
+        "neutral": 0,
+        "tidak_disebut": 923,
+        "mentioned": 123,
+        "implicit_in_mentioned": 38,
+        "total": 1046
+      }
+    },
+    "val": {
+      "kualitas_produk": {
+        "task": "ternary",
+        "positive": 75,
+        "negative": 77,
+        "neutral": 9,
+        "tidak_disebut": 62,
+        "mentioned": 161,
+        "implicit_in_mentioned": 78,
+        "total": 223
+      },
+      "harga": {
+        "task": "ternary",
+        "positive": 9,
+        "negative": 4,
+        "neutral": 2,
+        "tidak_disebut": 208,
+        "mentioned": 15,
+        "implicit_in_mentioned": 5,
+        "total": 223
+      },
+      "pengiriman": {
+        "task": "binary",
+        "positive": 29,
+        "negative": 14,
+        "neutral": 0,
+        "tidak_disebut": 180,
+        "mentioned": 43,
+        "implicit_in_mentioned": 16,
+        "total": 223
+      },
+      "layanan_penjual": {
+        "task": "binary",
+        "positive": 21,
+        "negative": 22,
+        "neutral": 0,
+        "tidak_disebut": 179,
+        "mentioned": 43,
+        "implicit_in_mentioned": 16,
+        "total": 222
+      },
+      "kemasan": {
+        "task": "binary",
+        "positive": 18,
+        "negative": 9,
+        "neutral": 0,
+        "tidak_disebut": 196,
+        "mentioned": 27,
+        "implicit_in_mentioned": 9,
+        "total": 223
+      }
+    },
+    "test": {
+      "kualitas_produk": {
+        "task": "ternary",
+        "positive": 74,
+        "negative": 81,
+        "neutral": 6,
+        "tidak_disebut": 63,
+        "mentioned": 161,
+        "implicit_in_mentioned": 79,
+        "total": 224
+      },
+      "harga": {
+        "task": "ternary",
+        "positive": 5,
+        "negative": 2,
+        "neutral": 3,
+        "tidak_disebut": 214,
+        "mentioned": 10,
+        "implicit_in_mentioned": 8,
+        "total": 224
+      },
+      "pengiriman": {
+        "task": "binary",
+        "positive": 30,
+        "negative": 16,
+        "neutral": 0,
+        "tidak_disebut": 178,
+        "mentioned": 46,
+        "implicit_in_mentioned": 15,
+        "total": 224
+      },
+      "layanan_penjual": {
+        "task": "binary",
+        "positive": 31,
+        "negative": 27,
+        "neutral": 0,
+        "tidak_disebut": 166,
+        "mentioned": 58,
+        "implicit_in_mentioned": 17,
+        "total": 224
+      },
+      "kemasan": {
+        "task": "binary",
+        "positive": 9,
+        "negative": 17,
+        "neutral": 0,
+        "tidak_disebut": 198,
+        "mentioned": 26,
+        "implicit_in_mentioned": 10,
+        "total": 224
+      }
+    }
+  }
+}

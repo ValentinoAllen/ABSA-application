@@ -135,7 +135,7 @@ def class_weights(label_ids: List[int]) -> torch.Tensor:
     return torch.tensor(w, dtype=torch.float32), counts
 
 
-# ------------------- metrics -------------------
+# metrics
 def compute_metrics(labels, preds, aspects, implicit) -> Dict:
     labels = np.array(labels); preds = np.array(preds)
     aspects = np.array(aspects); implicit = np.array(implicit)
@@ -328,7 +328,7 @@ def main(base_model: str, tag: str):
     train_df = load_pair("train"); val_df = load_pair("val")
     tokenizer = AutoTokenizer.from_pretrained(base_model)
 
-    # ---- Grid: strategi × lr, SELEKSI via VAL ----
+    # Grid: strategi × lr, SELEKSI via VAL
     search = []
     global_best = {"val_combined": -1.0, "state": None, "metrics": None, "strategy": None, "lr": None}
     for strategy in ["weighted", "subsample"]:
@@ -355,7 +355,7 @@ def main(base_model: str, tag: str):
     print(f"\n>>> TERPILIH (by VAL combined): strategy={chosen['strategy']} lr={chosen['lr']} "
           f"val_combined={chosen['val_combined']:.4f}")
 
-    # ---- Simpan model terpilih (tanpa retrain; pakai state terbaik) ----
+    # Simpan model terpilih (tanpa retrain; pakai state terbaik)
     final = AutoModelForSequenceClassification.from_pretrained(base_model, num_labels=NUM_LABELS)
     final.config.id2label = {int(k): v for k, v in ID2LABEL.items()}
     final.config.label2id = {v: int(k) for k, v in ID2LABEL.items()}
@@ -365,7 +365,7 @@ def main(base_model: str, tag: str):
     final.save_pretrained(out_model / "best_model")
     tokenizer.save_pretrained(out_model / "tokenizer")
 
-    # ---- Aspect-shuffle GATE (VAL utama + TEST utk banding ke ~99% lama; read-only) ----
+    # Aspect-shuffle GATE (VAL utama + TEST utk banding ke ~99% lama; read-only)
     gate_val = aspect_shuffle_gate(final, val_df, tokenizer, device)
     test_df = load_pair("test")
     gate_test = aspect_shuffle_gate(final, test_df, tokenizer, device)
@@ -376,7 +376,7 @@ def main(base_model: str, tag: str):
           f"acc4 benar={gate_test['acc4_correct']:.4f} acak={gate_test['acc4_wrong']:.4f}")
     print(f"  (model lama ~0.99 agreement → conditioning bila TURUN signifikan)")
 
-    # ---- VAL metrics lengkap utk model terpilih (TEST disimpan utuh; tidak dilaporkan utk seleksi) ----
+    # VAL metrics lengkap utk model terpilih (TEST disimpan utuh; tidak dilaporkan utk seleksi)
     val_full = global_best["metrics"]
 
     config = {
@@ -400,7 +400,7 @@ def main(base_model: str, tag: str):
     with open(out_res / "aspect_shuffle_gate.json", "w") as f:
         json.dump({"val": gate_val, "test": gate_test}, f, indent=2)
 
-    print(f"\n✅ Model tersimpan: {out_model}/best_model  | results: {out_res}")
+    print(f"\nModel tersimpan: {out_model}/best_model  | results: {out_res}")
     # ringkas ACD/ASC val terpilih
     acd = val_full["acd"]
     print("\n=== VAL (model terpilih) ===")

@@ -1,0 +1,540 @@
+{
+  "kualitas_produk": {
+    "aspect": "kualitas_produk",
+    "task_type": "ternary",
+    "best_params": {
+      "svm__C": 10,
+      "svm__gamma": "scale",
+      "tfidf__max_features": 20000,
+      "tfidf__min_df": 2,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "best_cv_f1": 0.6188,
+    "smote_applied": true,
+    "n_train": 762,
+    "n_val": 162,
+    "n_test": 164,
+    "train_distribution": {
+      "negative": 395,
+      "neutral": 28,
+      "positive": 339
+    },
+    "val": {
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "per_class": {
+        "negative": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 84
+        },
+        "neutral": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 6
+        },
+        "positive": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 72
+        }
+      },
+      "confusion_matrix": [
+        [
+          84,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          72
+        ]
+      ],
+      "cm_plot": "results/svm_v2/confusion_matrices/kualitas_produk_val_cm.png",
+      "n_samples": 162,
+      "present_classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ]
+    },
+    "test": {
+      "macro_f1": 0.5792,
+      "micro_f1": 0.8537,
+      "macro_precision": 0.5706,
+      "macro_recall": 0.589,
+      "per_class": {
+        "negative": {
+          "precision": 0.8387,
+          "recall": 0.9176,
+          "f1": 0.8764,
+          "support": 85
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 6
+        },
+        "positive": {
+          "precision": 0.8732,
+          "recall": 0.8493,
+          "f1": 0.8611,
+          "support": 73
+        }
+      },
+      "confusion_matrix": [
+        [
+          78,
+          0,
+          7
+        ],
+        [
+          4,
+          0,
+          2
+        ],
+        [
+          11,
+          0,
+          62
+        ]
+      ],
+      "cm_plot": "results/svm_v2/confusion_matrices/kualitas_produk_test_cm.png",
+      "n_samples": 164,
+      "present_classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ]
+    },
+    "grid_search_seconds": 7.3
+  },
+  "harga": {
+    "aspect": "harga",
+    "task_type": "ternary",
+    "best_params": {
+      "svm__C": 100,
+      "svm__gamma": "auto",
+      "tfidf__max_features": 20000,
+      "tfidf__min_df": 1,
+      "tfidf__ngram_range": [
+        1,
+        1
+      ]
+    },
+    "best_cv_f1": 0.5722,
+    "smote_applied": true,
+    "n_train": 59,
+    "n_val": 13,
+    "n_test": 13,
+    "train_distribution": {
+      "negative": 15,
+      "neutral": 8,
+      "positive": 36
+    },
+    "val": {
+      "macro_f1": 0.825,
+      "micro_f1": 0.8462,
+      "macro_precision": 0.8472,
+      "macro_recall": 0.8472,
+      "per_class": {
+        "negative": {
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "support": 3
+        },
+        "neutral": {
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "support": 2
+        },
+        "positive": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          7
+        ]
+      ],
+      "cm_plot": "results/svm_v2/confusion_matrices/harga_val_cm.png",
+      "n_samples": 13,
+      "present_classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ]
+    },
+    "test": {
+      "macro_f1": 0.5833,
+      "micro_f1": 0.6923,
+      "macro_precision": 0.5833,
+      "macro_recall": 0.5833,
+      "per_class": {
+        "negative": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 3
+        },
+        "neutral": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "positive": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          2,
+          6
+        ]
+      ],
+      "cm_plot": "results/svm_v2/confusion_matrices/harga_test_cm.png",
+      "n_samples": 13,
+      "present_classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ]
+    },
+    "grid_search_seconds": 0.1
+  },
+  "pengiriman": {
+    "aspect": "pengiriman",
+    "task_type": "binary",
+    "best_params": {
+      "svm__C": 100,
+      "svm__gamma": "auto",
+      "tfidf__max_features": 20000,
+      "tfidf__min_df": 2,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "best_cv_f1": 0.8734,
+    "smote_applied": true,
+    "n_train": 197,
+    "n_val": 42,
+    "n_test": 42,
+    "train_distribution": {
+      "negative": 74,
+      "positive": 123
+    },
+    "val": {
+      "macro_f1": 0.9028,
+      "micro_f1": 0.9048,
+      "macro_precision": 0.9,
+      "macro_recall": 0.9231,
+      "per_class": {
+        "negative": {
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.8889,
+          "support": 16
+        },
+        "positive": {
+          "precision": 1.0,
+          "recall": 0.8462,
+          "f1": 0.9167,
+          "support": 26
+        }
+      },
+      "confusion_matrix": [
+        [
+          16,
+          0
+        ],
+        [
+          4,
+          22
+        ]
+      ],
+      "cm_plot": "results/svm_v2/confusion_matrices/pengiriman_val_cm.png",
+      "n_samples": 42,
+      "present_classes": [
+        "negative",
+        "positive"
+      ]
+    },
+    "test": {
+      "macro_f1": 0.8542,
+      "micro_f1": 0.8571,
+      "macro_precision": 0.8523,
+      "macro_recall": 0.8726,
+      "per_class": {
+        "negative": {
+          "precision": 0.75,
+          "recall": 0.9375,
+          "f1": 0.8333,
+          "support": 16
+        },
+        "positive": {
+          "precision": 0.9545,
+          "recall": 0.8077,
+          "f1": 0.875,
+          "support": 26
+        }
+      },
+      "confusion_matrix": [
+        [
+          15,
+          1
+        ],
+        [
+          5,
+          21
+        ]
+      ],
+      "cm_plot": "results/svm_v2/confusion_matrices/pengiriman_test_cm.png",
+      "n_samples": 42,
+      "present_classes": [
+        "negative",
+        "positive"
+      ]
+    },
+    "grid_search_seconds": 0.4
+  },
+  "layanan_penjual": {
+    "aspect": "layanan_penjual",
+    "task_type": "binary",
+    "best_params": {
+      "svm__C": 1,
+      "svm__gamma": "scale",
+      "tfidf__max_features": 20000,
+      "tfidf__min_df": 2,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "best_cv_f1": 0.8733,
+    "smote_applied": true,
+    "n_train": 223,
+    "n_val": 48,
+    "n_test": 48,
+    "train_distribution": {
+      "negative": 118,
+      "positive": 105
+    },
+    "val": {
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "per_class": {
+        "negative": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 25
+        },
+        "positive": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 23
+        }
+      },
+      "confusion_matrix": [
+        [
+          25,
+          0
+        ],
+        [
+          0,
+          23
+        ]
+      ],
+      "cm_plot": "results/svm_v2/confusion_matrices/layanan_penjual_val_cm.png",
+      "n_samples": 48,
+      "present_classes": [
+        "negative",
+        "positive"
+      ]
+    },
+    "test": {
+      "macro_f1": 0.958,
+      "micro_f1": 0.9583,
+      "macro_precision": 0.958,
+      "macro_recall": 0.958,
+      "per_class": {
+        "negative": {
+          "precision": 0.9615,
+          "recall": 0.9615,
+          "f1": 0.9615,
+          "support": 26
+        },
+        "positive": {
+          "precision": 0.9545,
+          "recall": 0.9545,
+          "f1": 0.9545,
+          "support": 22
+        }
+      },
+      "confusion_matrix": [
+        [
+          25,
+          1
+        ],
+        [
+          1,
+          21
+        ]
+      ],
+      "cm_plot": "results/svm_v2/confusion_matrices/layanan_penjual_test_cm.png",
+      "n_samples": 48,
+      "present_classes": [
+        "negative",
+        "positive"
+      ]
+    },
+    "grid_search_seconds": 0.7
+  },
+  "kemasan": {
+    "aspect": "kemasan",
+    "task_type": "binary",
+    "best_params": {
+      "svm__C": 100,
+      "svm__gamma": "auto",
+      "tfidf__max_features": 20000,
+      "tfidf__min_df": 2,
+      "tfidf__ngram_range": [
+        1,
+        2
+      ]
+    },
+    "best_cv_f1": 0.8729,
+    "smote_applied": true,
+    "n_train": 123,
+    "n_val": 27,
+    "n_test": 26,
+    "train_distribution": {
+      "negative": 60,
+      "positive": 63
+    },
+    "val": {
+      "macro_f1": 1.0,
+      "micro_f1": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "per_class": {
+        "negative": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 13
+        },
+        "positive": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 14
+        }
+      },
+      "confusion_matrix": [
+        [
+          13,
+          0
+        ],
+        [
+          0,
+          14
+        ]
+      ],
+      "cm_plot": "results/svm_v2/confusion_matrices/kemasan_val_cm.png",
+      "n_samples": 27,
+      "present_classes": [
+        "negative",
+        "positive"
+      ]
+    },
+    "test": {
+      "macro_f1": 0.9226,
+      "micro_f1": 0.9231,
+      "macro_precision": 0.9333,
+      "macro_recall": 0.9231,
+      "per_class": {
+        "negative": {
+          "precision": 1.0,
+          "recall": 0.8462,
+          "f1": 0.9167,
+          "support": 13
+        },
+        "positive": {
+          "precision": 0.8667,
+          "recall": 1.0,
+          "f1": 0.9286,
+          "support": 13
+        }
+      },
+      "confusion_matrix": [
+        [
+          11,
+          2
+        ],
+        [
+          0,
+          13
+        ]
+      ],
+      "cm_plot": "results/svm_v2/confusion_matrices/kemasan_test_cm.png",
+      "n_samples": 26,
+      "present_classes": [
+        "negative",
+        "positive"
+      ]
+    },
+    "grid_search_seconds": 0.3
+  }
+}

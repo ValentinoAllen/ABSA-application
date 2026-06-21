@@ -188,7 +188,7 @@ def main():
                     ("train_flat", tr_f), ("val_flat", va_f), ("test_flat", te_f)]:
         d.to_csv(SPLITS_DIR / f"{name}.csv", index=False, encoding="utf-8-sig")
 
-    # ===== VERIFIKASI =====
+    # VERIFIKASI
     print("\n--- VERIFIKASI KEBOCORAN (review_original & review_clean) ---")
     def rev_sets(dp, col):
         return set(dp[col].astype(str))
@@ -259,7 +259,7 @@ def main():
     }
     with open(SPLITS_DIR / "config.json", "w", encoding="utf-8") as f:
         json.dump(config, f, ensure_ascii=False, indent=2)
-    print(f"\n✅ Selesai. Output di {OUT_DIR}/dataset_*_acd.csv dan {SPLITS_DIR}/")
+    print(f"\nSelesai. Output di {OUT_DIR}/dataset_*_acd.csv dan {SPLITS_DIR}/")
 
 
 if __name__ == "__main__":

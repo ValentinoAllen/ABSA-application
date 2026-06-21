@@ -1,0 +1,462 @@
+{
+  "note": "Koefisien LogisticRegression (L2) per kelas dari models/lr_acd/*.pkl. Nilai positif = mendorong ke kelas tsb. Termasuk kelas tidak_disebut.",
+  "aspects": {
+    "pengiriman": {
+      "classes": [
+        "negative",
+        "positive",
+        "tidak_disebut"
+      ],
+      "n_features": 1200,
+      "best_params": null,
+      "top_features": {
+        "negative": [
+          {
+            "feature": "lama",
+            "coef": 3.7012
+          },
+          {
+            "feature": "pengiriman",
+            "coef": 2.8398
+          },
+          {
+            "feature": "kurir",
+            "coef": 2.2848
+          },
+          {
+            "feature": "hari",
+            "coef": 1.7536
+          },
+          {
+            "feature": "terlambat",
+            "coef": 1.7469
+          },
+          {
+            "feature": "lamaa",
+            "coef": 1.5128
+          },
+          {
+            "feature": "kecewa",
+            "coef": 1.378
+          },
+          {
+            "feature": "tanggal",
+            "coef": 1.3767
+          },
+          {
+            "feature": "puas",
+            "coef": 1.3599
+          },
+          {
+            "feature": "lambat",
+            "coef": 1.3248
+          },
+          {
+            "feature": "agak",
+            "coef": 1.1353
+          },
+          {
+            "feature": "tapi",
+            "coef": 1.1249
+          },
+          {
+            "feature": "lumayan",
+            "coef": 1.1072
+          },
+          {
+            "feature": "kirim",
+            "coef": 1.1059
+          },
+          {
+            "feature": "day",
+            "coef": 1.0912
+          }
+        ],
+        "positive": [
+          {
+            "feature": "cepat",
+            "coef": 6.0154
+          },
+          {
+            "feature": "waktu",
+            "coef": 1.7292
+          },
+          {
+            "feature": "baik",
+            "coef": 1.6579
+          },
+          {
+            "feature": "tepat",
+            "coef": 1.5472
+          },
+          {
+            "feature": "pengiriman",
+            "coef": 1.4333
+          },
+          {
+            "feature": "sampai",
+            "coef": 1.187
+          },
+          {
+            "feature": "selamat",
+            "coef": 1.1834
+          },
+          {
+            "feature": "pengantaran",
+            "coef": 1.0915
+          },
+          {
+            "feature": "lancar",
+            "coef": 1.0223
+          },
+          {
+            "feature": "sayurnya",
+            "coef": 1.0168
+          },
+          {
+            "feature": "penjual",
+            "coef": 0.965
+          },
+          {
+            "feature": "top",
+            "coef": 0.9541
+          },
+          {
+            "feature": "bat",
+            "coef": 0.9317
+          },
+          {
+            "feature": "suaranya",
+            "coef": 0.8886
+          },
+          {
+            "feature": "aman",
+            "coef": 0.8671
+          }
+        ],
+        "tidak_disebut": [
+          {
+            "feature": "nya",
+            "coef": 0.9792
+          },
+          {
+            "feature": "foto",
+            "coef": 0.7534
+          },
+          {
+            "feature": "sesuai",
+            "coef": 0.7358
+          },
+          {
+            "feature": "tidak",
+            "coef": 0.6966
+          },
+          {
+            "feature": "ada",
+            "coef": 0.6637
+          },
+          {
+            "feature": "dipakai",
+            "coef": 0.6347
+          },
+          {
+            "feature": "ukuran",
+            "coef": 0.556
+          },
+          {
+            "feature": "harga",
+            "coef": 0.5323
+          },
+          {
+            "feature": "rusak",
+            "coef": 0.5029
+          },
+          {
+            "feature": "biasa",
+            "coef": 0.4464
+          },
+          {
+            "feature": "habis",
+            "coef": 0.4414
+          },
+          {
+            "feature": "kwalitas",
+            "coef": 0.4354
+          },
+          {
+            "feature": "lain",
+            "coef": 0.42
+          },
+          {
+            "feature": "original",
+            "coef": 0.4167
+          },
+          {
+            "feature": "mau",
+            "coef": 0.4099
+          }
+        ]
+      }
+    },
+    "kualitas_produk": {
+      "classes": [
+        "negative",
+        "neutral",
+        "positive",
+        "tidak_disebut"
+      ],
+      "n_features": 2358,
+      "best_params": null,
+      "top_features": {
+        "negative": [
+          {
+            "feature": "tidak",
+            "coef": 1.633
+          },
+          {
+            "feature": "kurang",
+            "coef": 1.4925
+          },
+          {
+            "feature": "yang",
+            "coef": 1.0441
+          },
+          {
+            "feature": "nya",
+            "coef": 1.0371
+          },
+          {
+            "feature": "dipakai",
+            "coef": 1.0301
+          },
+          {
+            "feature": "nyala",
+            "coef": 0.996
+          },
+          {
+            "feature": "barang tidak",
+            "coef": 0.9628
+          },
+          {
+            "feature": "rusak",
+            "coef": 0.9578
+          },
+          {
+            "feature": "tidak bisa",
+            "coef": 0.8589
+          },
+          {
+            "feature": "kecil",
+            "coef": 0.8557
+          },
+          {
+            "feature": "banyak",
+            "coef": 0.8388
+          },
+          {
+            "feature": "tidak sesuai",
+            "coef": 0.8315
+          },
+          {
+            "feature": "seperti",
+            "coef": 0.7757
+          },
+          {
+            "feature": "bisa",
+            "coef": 0.7743
+          },
+          {
+            "feature": "mau",
+            "coef": 0.73
+          }
+        ],
+        "neutral": [
+          {
+            "feature": "blom",
+            "coef": 2.1338
+          },
+          {
+            "feature": "harganya",
+            "coef": 2.0771
+          },
+          {
+            "feature": "kualitas sesuai",
+            "coef": 1.9631
+          },
+          {
+            "feature": "busuk",
+            "coef": 1.7208
+          },
+          {
+            "feature": "sesuai",
+            "coef": 1.6839
+          },
+          {
+            "feature": "baik",
+            "coef": 1.6256
+          },
+          {
+            "feature": "tapi",
+            "coef": 1.6041
+          },
+          {
+            "feature": "lumayan bagus",
+            "coef": 1.5888
+          },
+          {
+            "feature": "sayang",
+            "coef": 1.5392
+          },
+          {
+            "feature": "tapi overall",
+            "coef": 1.4851
+          },
+          {
+            "feature": "lumayan",
+            "coef": 1.471
+          },
+          {
+            "feature": "satu",
+            "coef": 1.3608
+          },
+          {
+            "feature": "tahun",
+            "coef": 1.3339
+          },
+          {
+            "feature": "expired",
+            "coef": 1.2993
+          },
+          {
+            "feature": "kotaknya",
+            "coef": 1.2538
+          }
+        ],
+        "positive": [
+          {
+            "feature": "bagus",
+            "coef": 2.3816
+          },
+          {
+            "feature": "dan",
+            "coef": 1.8842
+          },
+          {
+            "feature": "sesuai",
+            "coef": 1.4843
+          },
+          {
+            "feature": "oke",
+            "coef": 1.3533
+          },
+          {
+            "feature": "sesuai deskripsi",
+            "coef": 1.3363
+          },
+          {
+            "feature": "produk",
+            "coef": 1.3174
+          },
+          {
+            "feature": "deskripsi",
+            "coef": 1.2909
+          },
+          {
+            "feature": "dengan",
+            "coef": 1.1702
+          },
+          {
+            "feature": "pesanan",
+            "coef": 1.0773
+          },
+          {
+            "feature": "kualitas",
+            "coef": 1.0127
+          },
+          {
+            "feature": "mantapp",
+            "coef": 1.0092
+          },
+          {
+            "feature": "pengiriman cepat",
+            "coef": 1.0085
+          },
+          {
+            "feature": "barang oke",
+            "coef": 0.9835
+          },
+          {
+            "feature": "sesuai pesanan",
+            "coef": 0.9642
+          },
+          {
+            "feature": "barangnya",
+            "coef": 0.9279
+          }
+        ],
+        "tidak_disebut": [
+          {
+            "feature": "kirim",
+            "coef": 1.0736
+          },
+          {
+            "feature": "pengiriman",
+            "coef": 1.0674
+          },
+          {
+            "feature": "toko",
+            "coef": 0.9435
+          },
+          {
+            "feature": "lama",
+            "coef": 0.865
+          },
+          {
+            "feature": "sudah diterima",
+            "coef": 0.8605
+          },
+          {
+            "feature": "plastik",
+            "coef": 0.8515
+          },
+          {
+            "feature": "terima",
+            "coef": 0.8033
+          },
+          {
+            "feature": "cm",
+            "coef": 0.7939
+          },
+          {
+            "feature": "kemasan",
+            "coef": 0.7199
+          },
+          {
+            "feature": "dikirim",
+            "coef": 0.716
+          },
+          {
+            "feature": "tolong",
+            "coef": 0.7125
+          },
+          {
+            "feature": "goodd",
+            "coef": 0.7002
+          },
+          {
+            "feature": "ssiipp",
+            "coef": 0.7002
+          },
+          {
+            "feature": "muantabss",
+            "coef": 0.7002
+          },
+          {
+            "feature": "kasih barang",
+            "coef": 0.6723
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "model": "svm",
+  "tag": "svm",
+  "imbalance": "class_weight=balanced (no SMOTE)",
+  "selection": "VAL combined = 0.5*(ACD_macroF1 + ASC_macroF1)",
+  "chosen_params": {
+    "kualitas_produk": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 2,
+      "C": 10
+    },
+    "harga": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 2,
+      "C": 1
+    },
+    "pengiriman": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 2,
+      "C": 1
+    },
+    "layanan_penjual": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 2,
+      "C": 1
+    },
+    "kemasan": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 2,
+      "C": 1
+    }
+  },
+  "per_aspect": {
+    "kualitas_produk": {
+      "task": "ternary",
+      "acd_macro_f1": 0.6782457191081589,
+      "mentioned_precision": 0.8068181818181818,
+      "mentioned_recall": 0.8819875776397516,
+      "mentioned_f1": 0.8427299703264095,
+      "none_precision": 0.5957446808510638,
+      "none_recall": 0.45161290322580644,
+      "none_f1": 0.5137614678899083,
+      "confusion_mentioned_none": [
+        [
+          142,
+          19
+        ],
+        [
+          34,
+          28
+        ]
+      ],
+      "recall_explicit": 0.8674698795180723,
+      "n_explicit": 83,
+      "recall_implicit": 0.8974358974358975,
+      "n_implicit": 78,
+      "asc_macro_f1": 0.5255411255411255,
+      "n_mentioned": 161,
+      "pred_none_on_mentioned": 19,
+      "combined": 0.6018934223246422
+    },
+    "harga": {
+      "task": "ternary",
+      "acd_macro_f1": 0.8620171484133298,
+      "mentioned_precision": 0.8333333333333334,
+      "mentioned_recall": 0.6666666666666666,
+      "mentioned_f1": 0.7407407407407407,
+      "none_precision": 0.976303317535545,
+      "none_recall": 0.9903846153846154,
+      "none_f1": 0.9832935560859188,
+      "confusion_mentioned_none": [
+        [
+          10,
+          5
+        ],
+        [
+          2,
+          206
+        ]
+      ],
+      "recall_explicit": 0.7,
+      "n_explicit": 10,
+      "recall_implicit": 0.6,
+      "n_implicit": 5,
+      "asc_macro_f1": 0.24561403508771928,
+      "n_mentioned": 15,
+      "pred_none_on_mentioned": 5,
+      "combined": 0.5538155917505245
+    },
+    "pengiriman": {
+      "task": "binary",
+      "acd_macro_f1": 0.7685388075193174,
+      "mentioned_precision": 0.8076923076923077,
+      "mentioned_recall": 0.4883720930232558,
+      "mentioned_f1": 0.6086956521739131,
+      "none_precision": 0.8883248730964467,
+      "none_recall": 0.9722222222222222,
+      "none_f1": 0.9283819628647215,
+      "confusion_mentioned_none": [
+        [
+          21,
+          22
+        ],
+        [
+          5,
+          175
+        ]
+      ],
+      "recall_explicit": 0.5555555555555556,
+      "n_explicit": 27,
+      "recall_implicit": 0.375,
+      "n_implicit": 16,
+      "asc_macro_f1": 0.5594493116395495,
+      "n_mentioned": 43,
+      "pred_none_on_mentioned": 22,
+      "combined": 0.6639940595794334
+    },
+    "layanan_penjual": {
+      "task": "binary",
+      "acd_macro_f1": 0.7786803529889599,
+      "mentioned_precision": 0.7666666666666667,
+      "mentioned_recall": 0.5348837209302325,
+      "mentioned_f1": 0.6301369863013698,
+      "none_precision": 0.8958333333333334,
+      "none_recall": 0.9608938547486033,
+      "none_f1": 0.9272237196765498,
+      "confusion_mentioned_none": [
+        [
+          23,
+          20
+        ],
+        [
+          7,
+          172
+        ]
+      ],
+      "recall_explicit": 0.6296296296296297,
+      "n_explicit": 27,
+      "recall_implicit": 0.375,
+      "n_implicit": 16,
+      "asc_macro_f1": 0.6666666666666666,
+      "n_mentioned": 43,
+      "pred_none_on_mentioned": 20,
+      "combined": 0.7226735098278132
+    },
+    "kemasan": {
+      "task": "binary",
+      "acd_macro_f1": 0.7280487804878049,
+      "mentioned_precision": 1.0,
+      "mentioned_recall": 0.3333333333333333,
+      "mentioned_f1": 0.5,
+      "none_precision": 0.9158878504672897,
+      "none_recall": 1.0,
+      "none_f1": 0.9560975609756097,
+      "confusion_mentioned_none": [
+        [
+          9,
+          18
+        ],
+        [
+          0,
+          196
+        ]
+      ],
+      "recall_explicit": 0.3888888888888889,
+      "n_explicit": 18,
+      "recall_implicit": 0.2222222222222222,
+      "n_implicit": 9,
+      "asc_macro_f1": 0.36923076923076925,
+      "n_mentioned": 27,
+      "pred_none_on_mentioned": 18,
+      "combined": 0.548639774859287
+    }
+  },
+  "avg": {
+    "acd_macro_f1": 0.7630799999999999,
+    "asc_macro_f1": 0.4732799999999999,
+    "recall_implicit": 0.49391999999999997,
+    "recall_explicit": 0.62832
+  }
+}

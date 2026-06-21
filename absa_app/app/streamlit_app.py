@@ -232,6 +232,92 @@ def aggregate_chart(counts, n: int) -> go.Figure:
     return fig
 
 
+# --- ADITIF: agregasi & grafik "kesimpulan" (hanya penyajian) ----------------
+# Konvensi: hanya menghitung ulang dari `counts` (hasil batch yang SUDAH dihitung).
+# Tidak menyentuh model/inferensi/predict().
+_MENTIONED_ORDER = ["positif", "netral", "negatif"]  # tanpa tidak_disebut
+
+
+def mentioned_breakdown(counts):
+    """Komposisi sentimen DI ANTARA ulasan yang MENYEBUT tiap aspek.
+
+    Untuk tiap aspek: EXCLUDE `tidak_disebut`, lalu normalisasi positif/netral/negatif
+    ke 100%. Return dict[aspect] -> {"n": int, "pct": {positif/netral/negatif: float}}.
+    `n` = jumlah ulasan yang menyebut aspek tsb (positif+netral+negatif).
+    """
+    out = {}
+    for a in ASPECTS:
+        n_m = sum(counts[a][lbl] for lbl in _MENTIONED_ORDER)
+        if n_m > 0:
+            pct = {lbl: counts[a][lbl] / n_m * 100 for lbl in _MENTIONED_ORDER}
+        else:
+            pct = {lbl: 0.0 for lbl in _MENTIONED_ORDER}
+        out[a] = {"n": n_m, "pct": pct}
+    return out
+
+
+def conclusion_chart(breakdown) -> go.Figure | None:
+    """Grafik UTAMA: 100% stacked horizontal bar sentimen di antara yang menyebut aspek.
+
+    - Segmen Positif (hijau) / Netral (abu) / Negatif (merah) pakai SENTIMENT_COLORS.
+    - Data label eksplisit %positif & %negatif di segmen masing-masing.
+    - Label sumbu-y menyertakan n: "Pengiriman (n=284)".
+    - Diurutkan dari %negatif TERBESAR -> terkecil (aspek paling bermasalah di atas).
+    - Aspek dengan n=0 dilewati. Return None bila tak ada aspek yang disebut.
+    """
+    items = [(a, breakdown[a]) for a in ASPECTS if breakdown[a]["n"] > 0]
+    if not items:
+        return None
+    items.sort(key=lambda kv: kv[1]["pct"]["negatif"], reverse=True)
+
+    y_labels = [f"{ASPECT_DISPLAY[a]} (n={d['n']})" for a, d in items]
+    fig = go.Figure()
+    for seg in _MENTIONED_ORDER:
+        x_vals = [round(d["pct"][seg], 1) for _, d in items]
+        if seg == "positif":
+            texts = [f"{v:.0f}% positif" if v > 0 else "" for v in x_vals]
+        elif seg == "negatif":
+            texts = [f"{v:.0f}% negatif" if v > 0 else "" for v in x_vals]
+        else:
+            texts = ["" for _ in x_vals]
+        fig.add_trace(go.Bar(
+            name=SENTIMENT_DISPLAY[seg],
+            y=y_labels,
+            x=x_vals,
+            orientation="h",
+            marker_color=SENTIMENT_COLORS[seg],
+            text=texts,
+            textposition="inside",
+            insidetextanchor="middle",
+            textfont=dict(color="#ffffff", size=12),
+            cliponaxis=False,
+            hovertemplate="%{y} · " + SENTIMENT_DISPLAY[seg] + ": %{x:.1f}%<extra></extra>",
+        ))
+    fig.update_layout(
+        title="Sentimen di antara ulasan yang menyebut aspek (dinormalisasi 100%)",
+        barmode="stack",
+        xaxis=dict(title="Komposisi sentimen (%)", range=[0, 100]),
+        yaxis=dict(autorange="reversed"),
+        height=max(240, len(items) * 78),
+        margin=dict(l=10, r=10, t=56, b=10),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        plot_bgcolor="rgba(0,0,0,0)",
+    )
+    return fig
+
+
+def attention_sentence(breakdown, min_n: int = 20):
+    """Pilih aspek dgn %negatif tertinggi yang n-nya memadai (n >= min_n).
+
+    Return (aspect, neg_pct, n) atau None bila tak ada aspek dengan n >= min_n.
+    """
+    cands = [(a, breakdown[a]) for a in ASPECTS if breakdown[a]["n"] >= min_n]
+    if not cands:
+        return None
+    a, d = max(cands, key=lambda kv: kv[1]["pct"]["negatif"])
+    return a, d["pct"]["negatif"], d["n"]
+
+
 def build_wide_df(reviews, batch_results) -> pd.DataFrame:
     """Format WIDE: 'ulasan' + per aspek label Indonesia + '{aspek}_keyakinan' (3 desimal)."""
     rows = []
@@ -246,7 +332,12 @@ def build_wide_df(reviews, batch_results) -> pd.DataFrame:
 
 
 def build_aggregate_df(counts, n: int) -> pd.DataFrame:
-    """Ringkasan agregat per aspek: jumlah & % tiap label + mention-rate."""
+    """Ringkasan agregat per aspek: jumlah & % tiap label + mention-rate.
+
+    Kolom LAMA dipertahankan; ditambah kolom DI ANTARA yang menyebut aspek
+    (n_mentioned, pct_positif, pct_negatif, pct_netral).
+    """
+    breakdown = mentioned_breakdown(counts)
     rows = []
     for a in ASPECTS:
         mentioned = n - counts[a]["tidak_disebut"]
@@ -254,6 +345,12 @@ def build_aggregate_df(counts, n: int) -> pd.DataFrame:
                "mention_rate_%": round(mentioned / n * 100, 1)}
         for lbl in _LABELS_ORDER:
             row[f"{SENTIMENT_DISPLAY[lbl]}_%"] = round(counts[a][lbl] / n * 100, 1)
+        # KOLOM BARU: dihitung HANYA dari ulasan yang menyebut aspek tsb
+        b = breakdown[a]
+        row["n_mentioned"] = b["n"]
+        row["pct_positif"] = round(b["pct"]["positif"], 1)
+        row["pct_negatif"] = round(b["pct"]["negatif"], 1)
+        row["pct_netral"] = round(b["pct"]["netral"], 1)
         rows.append(row)
     return pd.DataFrame(rows)
 
@@ -468,8 +565,37 @@ with tab_batch:
             counts = aggregate_counts(batch_results)
             st.success(f"Selesai: {n} ulasan dianalisis dalam {elapsed:.1f}s ({model_name}).")
 
-            # (a) RINGKASAN AGREGAT — nilai utama
-            st.subheader("Ringkasan agregat")
+            # (a) GRAFIK KESIMPULAN — sentimen di antara yang MENYEBUT aspek (UTAMA)
+            breakdown = mentioned_breakdown(counts)
+            st.subheader("Sentimen di antara ulasan yang menyebut aspek")
+
+            # kalimat kesimpulan otomatis (di ATAS grafik)
+            att = attention_sentence(breakdown, min_n=20)
+            if att is not None:
+                a_att, neg_att, n_att = att
+                st.warning(
+                    f"⚠️ Area paling perlu perhatian: **{ASPECT_DISPLAY[a_att]}** — "
+                    f"{neg_att:.0f}% dari {n_att} ulasan yang menyebutnya bersentimen negatif."
+                )
+            elif any(breakdown[a]["n"] > 0 for a in ASPECTS):
+                st.info("ℹ️ Belum ada aspek dengan jumlah penyebutan memadai (n ≥ 20); "
+                        "kesimpulan per aspek belum bisa ditarik karena datanya terlalu sedikit.")
+            else:
+                st.info("ℹ️ Tidak ada ulasan yang menyebut aspek apa pun pada batch ini.")
+
+            fig_concl = conclusion_chart(breakdown)
+            if fig_concl is not None:
+                st.plotly_chart(fig_concl, use_container_width=True)
+            st.caption("Dihitung HANYA dari ulasan yang menyebut tiap aspek "
+                       "(*Tidak disebut* dikecualikan), lalu dinormalisasi ke 100%. "
+                       "Aspek diurutkan dari %negatif terbesar.")
+            empty_aspects = [ASPECT_DISPLAY[a] for a in ASPECTS if breakdown[a]["n"] == 0]
+            if empty_aspects:
+                st.caption("Tidak ada ulasan menyebut aspek ini: " + ", ".join(empty_aspects) + ".")
+
+            # (b) KONTEKS SEKUNDER — cakupan / distribusi penuh (termasuk tidak_disebut)
+            st.divider()
+            st.subheader("Cakupan: seberapa sering tiap aspek dibahas")
             st.plotly_chart(aggregate_chart(counts, n), use_container_width=True)
             st.caption("Mention-rate per aspek (% ulasan yang menyebut aspek tsb):")
             mcols = st.columns(len(ASPECTS))
@@ -497,4 +623,6 @@ with tab_batch:
                 file_name=f"absa_ringkasan_{safe_model}_{ts}.csv", mime="text/csv",
                 use_container_width=True)
             st.caption("Kolom *_keyakinan* (0–1, 3 desimal) disertakan agar baris "
-                       "berkeyakinan rendah bisa Anda filter. Proses 100% lokal.")
+                       "berkeyakinan rendah bisa Anda filter. Ringkasan agregat kini "
+                       "memuat kolom *n_mentioned, pct_positif, pct_negatif, pct_netral* "
+                       "(dihitung di antara ulasan yang menyebut aspek). Proses 100% lokal.")

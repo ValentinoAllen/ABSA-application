@@ -1,0 +1,574 @@
+{
+  "n_test": 1120,
+  "n_mentioned": 301,
+  "acd": {
+    "indobert_acd": {
+      "mentioned_precision": 0.7311827956989247,
+      "mentioned_recall": 0.9036544850498339,
+      "mentioned_f1": 0.8083209509658247,
+      "none_precision": 0.9612299465240641,
+      "none_recall": 0.8778998778998779,
+      "none_f1": 0.9176770899808552,
+      "acd_macro_f1": 0.86299902047334,
+      "confusion_men_none": [
+        [
+          272,
+          29
+        ],
+        [
+          100,
+          719
+        ]
+      ],
+      "recall_explicit": 0.9069767441860465,
+      "n_explicit": 172,
+      "recall_implicit": 0.8992248062015504,
+      "n_implicit": 129,
+      "per_aspect": {
+        "kualitas_produk": {
+          "men_P": 0.7327188940092166,
+          "men_R": 0.9875776397515528,
+          "men_F1": 0.8412698412698413,
+          "n_mentioned": 161,
+          "recall_impl": 1.0,
+          "n_impl": 79,
+          "recall_expl": 0.975609756097561,
+          "n_expl": 82
+        },
+        "harga": {
+          "men_P": 0.75,
+          "men_R": 0.9,
+          "men_F1": 0.8181818181818182,
+          "n_mentioned": 10,
+          "recall_impl": 0.875,
+          "n_impl": 8,
+          "recall_expl": 1.0,
+          "n_expl": 2
+        },
+        "pengiriman": {
+          "men_P": 0.75,
+          "men_R": 0.782608695652174,
+          "men_F1": 0.7659574468085106,
+          "n_mentioned": 46,
+          "recall_impl": 0.7333333333333333,
+          "n_impl": 15,
+          "recall_expl": 0.8064516129032258,
+          "n_expl": 31
+        },
+        "layanan_penjual": {
+          "men_P": 0.7301587301587301,
+          "men_R": 0.7931034482758621,
+          "men_F1": 0.7603305785123967,
+          "n_mentioned": 58,
+          "recall_impl": 0.5882352941176471,
+          "n_impl": 17,
+          "recall_expl": 0.8780487804878049,
+          "n_expl": 41
+        },
+        "kemasan": {
+          "men_P": 0.6875,
+          "men_R": 0.8461538461538461,
+          "men_F1": 0.7586206896551724,
+          "n_mentioned": 26,
+          "recall_impl": 0.9,
+          "n_impl": 10,
+          "recall_expl": 0.8125,
+          "n_expl": 16
+        }
+      }
+    },
+    "indobertweet_acd": {
+      "mentioned_precision": 0.7606837606837606,
+      "mentioned_recall": 0.8870431893687708,
+      "mentioned_f1": 0.8190184049079755,
+      "none_precision": 0.9557867360208062,
+      "none_recall": 0.8974358974358975,
+      "none_f1": 0.9256926952141058,
+      "acd_macro_f1": 0.8723555500610407,
+      "confusion_men_none": [
+        [
+          267,
+          34
+        ],
+        [
+          84,
+          735
+        ]
+      ],
+      "recall_explicit": 0.8953488372093024,
+      "n_explicit": 172,
+      "recall_implicit": 0.875968992248062,
+      "n_implicit": 129,
+      "per_aspect": {
+        "kualitas_produk": {
+          "men_P": 0.7378640776699029,
+          "men_R": 0.9440993788819876,
+          "men_F1": 0.8283378746594006,
+          "n_mentioned": 161,
+          "recall_impl": 0.9367088607594937,
+          "n_impl": 79,
+          "recall_expl": 0.9512195121951219,
+          "n_expl": 82
+        },
+        "harga": {
+          "men_P": 0.8181818181818182,
+          "men_R": 0.9,
+          "men_F1": 0.8571428571428571,
+          "n_mentioned": 10,
+          "recall_impl": 0.875,
+          "n_impl": 8,
+          "recall_expl": 1.0,
+          "n_expl": 2
+        },
+        "pengiriman": {
+          "men_P": 0.7755102040816326,
+          "men_R": 0.8260869565217391,
+          "men_F1": 0.8,
+          "n_mentioned": 46,
+          "recall_impl": 0.8,
+          "n_impl": 15,
+          "recall_expl": 0.8387096774193549,
+          "n_expl": 31
+        },
+        "layanan_penjual": {
+          "men_P": 0.8392857142857143,
+          "men_R": 0.8103448275862069,
+          "men_F1": 0.8245614035087719,
+          "n_mentioned": 58,
+          "recall_impl": 0.6470588235294118,
+          "n_impl": 17,
+          "recall_expl": 0.8780487804878049,
+          "n_expl": 41
+        },
+        "kemasan": {
+          "men_P": 0.7241379310344828,
+          "men_R": 0.8076923076923077,
+          "men_F1": 0.7636363636363637,
+          "n_mentioned": 26,
+          "recall_impl": 0.9,
+          "n_impl": 10,
+          "recall_expl": 0.75,
+          "n_expl": 16
+        }
+      }
+    },
+    "svm_acd": {
+      "mentioned_precision": 0.81640625,
+      "mentioned_recall": 0.6943521594684385,
+      "mentioned_f1": 0.7504488330341114,
+      "none_precision": 0.8935185185185185,
+      "none_recall": 0.9426129426129426,
+      "none_f1": 0.9174093879976233,
+      "acd_macro_f1": 0.8339291105158673,
+      "confusion_men_none": [
+        [
+          209,
+          92
+        ],
+        [
+          47,
+          772
+        ]
+      ],
+      "recall_explicit": 0.6976744186046512,
+      "n_explicit": 172,
+      "recall_implicit": 0.689922480620155,
+      "n_implicit": 129,
+      "per_aspect": {
+        "kualitas_produk": {
+          "men_P": 0.8103448275862069,
+          "men_R": 0.8757763975155279,
+          "men_F1": 0.8417910447761194,
+          "n_mentioned": 161,
+          "recall_impl": 0.9113924050632911,
+          "n_impl": 79,
+          "recall_expl": 0.8414634146341463,
+          "n_expl": 82
+        },
+        "harga": {
+          "men_P": 0.8333333333333334,
+          "men_R": 0.5,
+          "men_F1": 0.625,
+          "n_mentioned": 10,
+          "recall_impl": 0.5,
+          "n_impl": 8,
+          "recall_expl": 0.5,
+          "n_expl": 2
+        },
+        "pengiriman": {
+          "men_P": 0.7307692307692307,
+          "men_R": 0.41304347826086957,
+          "men_F1": 0.5277777777777778,
+          "n_mentioned": 46,
+          "recall_impl": 0.3333333333333333,
+          "n_impl": 15,
+          "recall_expl": 0.45161290322580644,
+          "n_expl": 31
+        },
+        "layanan_penjual": {
+          "men_P": 0.8888888888888888,
+          "men_R": 0.5517241379310345,
+          "men_F1": 0.6808510638297872,
+          "n_mentioned": 58,
+          "recall_impl": 0.23529411764705882,
+          "n_impl": 17,
+          "recall_expl": 0.6829268292682927,
+          "n_expl": 41
+        },
+        "kemasan": {
+          "men_P": 0.8571428571428571,
+          "men_R": 0.46153846153846156,
+          "men_F1": 0.6,
+          "n_mentioned": 26,
+          "recall_impl": 0.4,
+          "n_impl": 10,
+          "recall_expl": 0.5,
+          "n_expl": 16
+        }
+      }
+    },
+    "lr_acd": {
+      "mentioned_precision": 0.7105263157894737,
+      "mentioned_recall": 0.8073089700996677,
+      "mentioned_f1": 0.7558320373250389,
+      "none_precision": 0.9254498714652957,
+      "none_recall": 0.8791208791208791,
+      "none_f1": 0.9016906700062617,
+      "acd_macro_f1": 0.8287613536656503,
+      "confusion_men_none": [
+        [
+          243,
+          58
+        ],
+        [
+          99,
+          720
+        ]
+      ],
+      "recall_explicit": 0.8081395348837209,
+      "n_explicit": 172,
+      "recall_implicit": 0.8062015503875969,
+      "n_implicit": 129,
+      "per_aspect": {
+        "kualitas_produk": {
+          "men_P": 0.7976878612716763,
+          "men_R": 0.8571428571428571,
+          "men_F1": 0.8263473053892215,
+          "n_mentioned": 161,
+          "recall_impl": 0.8481012658227848,
+          "n_impl": 79,
+          "recall_expl": 0.8658536585365854,
+          "n_expl": 82
+        },
+        "harga": {
+          "men_P": 0.6363636363636364,
+          "men_R": 0.7,
+          "men_F1": 0.6666666666666666,
+          "n_mentioned": 10,
+          "recall_impl": 0.625,
+          "n_impl": 8,
+          "recall_expl": 1.0,
+          "n_expl": 2
+        },
+        "pengiriman": {
+          "men_P": 0.6956521739130435,
+          "men_R": 0.6956521739130435,
+          "men_F1": 0.6956521739130435,
+          "n_mentioned": 46,
+          "recall_impl": 0.6,
+          "n_impl": 15,
+          "recall_expl": 0.7419354838709677,
+          "n_expl": 31
+        },
+        "layanan_penjual": {
+          "men_P": 0.6081081081081081,
+          "men_R": 0.7758620689655172,
+          "men_F1": 0.6818181818181818,
+          "n_mentioned": 58,
+          "recall_impl": 0.7647058823529411,
+          "n_impl": 17,
+          "recall_expl": 0.7804878048780488,
+          "n_expl": 41
+        },
+        "kemasan": {
+          "men_P": 0.5526315789473685,
+          "men_R": 0.8076923076923077,
+          "men_F1": 0.65625,
+          "n_mentioned": 26,
+          "recall_impl": 1.0,
+          "n_impl": 10,
+          "recall_expl": 0.6875,
+          "n_expl": 16
+        }
+      }
+    }
+  },
+  "baselines": {
+    "always_none": {
+      "acc": 0.73125,
+      "macro_f1_4class": 0.2111913357400722
+    },
+    "majority_sentiment(oracle)": {
+      "acc": 0.25535714285714284,
+      "macro_f1_4class": 0.2929815312149481
+    },
+    "indobert_acd": {
+      "acc": 0.8642857142857143,
+      "macro_f1_4class": 0.6678783873295232
+    },
+    "indobertweet_acd": {
+      "acc": 0.8741071428571429,
+      "macro_f1_4class": 0.677892033504548
+    },
+    "svm_acd": {
+      "acc": 0.8508928571428571,
+      "macro_f1_4class": 0.5591341802414467
+    },
+    "lr_acd": {
+      "acc": 0.8321428571428572,
+      "macro_f1_4class": 0.5617816938707338
+    }
+  },
+  "asc_apple": {
+    "indobert_acd": {
+      "avg_asc_macro_f1": 0.7942732005958328,
+      "per_aspect": {
+        "kualitas_produk": {
+          "asc_macro_f1": 0.6728143694275301,
+          "acc": 0.8881987577639752,
+          "n": 161,
+          "pred_none": 2
+        },
+        "harga": {
+          "asc_macro_f1": 0.7424242424242425,
+          "acc": 0.7,
+          "n": 10,
+          "pred_none": 1
+        },
+        "pengiriman": {
+          "asc_macro_f1": 0.7568681318681318,
+          "acc": 0.6956521739130435,
+          "n": 46,
+          "pred_none": 10
+        },
+        "layanan_penjual": {
+          "asc_macro_f1": 0.865925925925926,
+          "acc": 0.7758620689655172,
+          "n": 58,
+          "pred_none": 12
+        },
+        "kemasan": {
+          "asc_macro_f1": 0.9333333333333333,
+          "acc": 0.8461538461538461,
+          "n": 26,
+          "pred_none": 4
+        }
+      }
+    },
+    "indobert_old": {
+      "avg_asc_macro_f1": 0.8561756763551573,
+      "per_aspect": {
+        "kualitas_produk": {
+          "asc_macro_f1": 0.6023500309214594,
+          "acc": 0.8757763975155279,
+          "n": 161,
+          "pred_none": 0
+        },
+        "harga": {
+          "asc_macro_f1": 0.903030303030303,
+          "acc": 0.9,
+          "n": 10,
+          "pred_none": 0
+        },
+        "pengiriman": {
+          "asc_macro_f1": 0.8516129032258064,
+          "acc": 0.8695652173913043,
+          "n": 46,
+          "pred_none": 0
+        },
+        "layanan_penjual": {
+          "asc_macro_f1": 0.9653524492234169,
+          "acc": 0.9655172413793104,
+          "n": 58,
+          "pred_none": 0
+        },
+        "kemasan": {
+          "asc_macro_f1": 0.9585326953748006,
+          "acc": 0.9615384615384616,
+          "n": 26,
+          "pred_none": 0
+        }
+      }
+    },
+    "indobertweet_acd": {
+      "avg_asc_macro_f1": 0.7901811752795092,
+      "per_aspect": {
+        "kualitas_produk": {
+          "asc_macro_f1": 0.6658895760681784,
+          "acc": 0.84472049689441,
+          "n": 161,
+          "pred_none": 9
+        },
+        "harga": {
+          "asc_macro_f1": 0.6666666666666666,
+          "acc": 0.6,
+          "n": 10,
+          "pred_none": 1
+        },
+        "pengiriman": {
+          "asc_macro_f1": 0.8284600389863548,
+          "acc": 0.7608695652173914,
+          "n": 46,
+          "pred_none": 8
+        },
+        "layanan_penjual": {
+          "asc_macro_f1": 0.8760964912280702,
+          "acc": 0.7931034482758621,
+          "n": 58,
+          "pred_none": 11
+        },
+        "kemasan": {
+          "asc_macro_f1": 0.9137931034482758,
+          "acc": 0.8076923076923077,
+          "n": 26,
+          "pred_none": 5
+        }
+      }
+    },
+    "indobertweet_old": {
+      "avg_asc_macro_f1": 0.8042646603182216,
+      "per_aspect": {
+        "kualitas_produk": {
+          "asc_macro_f1": 0.6745119503740193,
+          "acc": 0.8819875776397516,
+          "n": 161,
+          "pred_none": 0
+        },
+        "harga": {
+          "asc_macro_f1": 0.5424242424242425,
+          "acc": 0.6,
+          "n": 10,
+          "pred_none": 0
+        },
+        "pengiriman": {
+          "asc_macro_f1": 0.85625,
+          "acc": 0.8695652173913043,
+          "n": 46,
+          "pred_none": 0
+        },
+        "layanan_penjual": {
+          "asc_macro_f1": 0.9481371087928465,
+          "acc": 0.9482758620689655,
+          "n": 58,
+          "pred_none": 0
+        },
+        "kemasan": {
+          "asc_macro_f1": 1.0,
+          "acc": 1.0,
+          "n": 26,
+          "pred_none": 0
+        }
+      }
+    },
+    "svm_acd": {
+      "avg_asc_macro_f1": 0.5123439623482493,
+      "per_aspect": {
+        "kualitas_produk": {
+          "asc_macro_f1": 0.5251599969157221,
+          "acc": 0.7267080745341615,
+          "n": 161,
+          "pred_none": 20
+        },
+        "harga": {
+          "asc_macro_f1": 0.14814814814814814,
+          "acc": 0.2,
+          "n": 10,
+          "pred_none": 5
+        },
+        "pengiriman": {
+          "asc_macro_f1": 0.5562770562770563,
+          "acc": 0.41304347826086957,
+          "n": 46,
+          "pred_none": 27
+        },
+        "layanan_penjual": {
+          "asc_macro_f1": 0.6833250865907966,
+          "acc": 0.5344827586206896,
+          "n": 58,
+          "pred_none": 26
+        },
+        "kemasan": {
+          "asc_macro_f1": 0.6488095238095238,
+          "acc": 0.46153846153846156,
+          "n": 26,
+          "pred_none": 14
+        }
+      }
+    },
+    "lr_acd": {
+      "avg_asc_macro_f1": 0.6455787023675847,
+      "per_aspect": {
+        "kualitas_produk": {
+          "asc_macro_f1": 0.5180006658106244,
+          "acc": 0.7080745341614907,
+          "n": 161,
+          "pred_none": 23
+        },
+        "harga": {
+          "asc_macro_f1": 0.19999999999999998,
+          "acc": 0.3,
+          "n": 10,
+          "pred_none": 3
+        },
+        "pengiriman": {
+          "asc_macro_f1": 0.7571428571428571,
+          "acc": 0.6521739130434783,
+          "n": 46,
+          "pred_none": 14
+        },
+        "layanan_penjual": {
+          "asc_macro_f1": 0.8488284202569917,
+          "acc": 0.7586206896551724,
+          "n": 58,
+          "pred_none": 13
+        },
+        "kemasan": {
+          "asc_macro_f1": 0.903921568627451,
+          "acc": 0.8076923076923077,
+          "n": 26,
+          "pred_none": 5
+        }
+      }
+    }
+  },
+  "asc_implicit": {
+    "indobert_acd": 0.7163123446244091,
+    "indobert_old": 0.8122454964390448,
+    "indobertweet_acd": 0.7223730517848165,
+    "indobertweet_old": 0.75212164205739,
+    "svm_acd": 0.4007083210531487,
+    "lr_acd": 0.6571541256241378
+  },
+  "aspect_shuffle": {
+    "indobert_old": {
+      "agreement": 0.9669642857142857,
+      "acc4_correct": 0.24196428571428572,
+      "acc4_wrong": 0.2392857142857143
+    },
+    "indobert_acd": {
+      "agreement": 0.5133928571428571,
+      "acc4_correct": 0.8642857142857143,
+      "acc4_wrong": 0.5276785714285714
+    },
+    "indobertweet_old": {
+      "agreement": 0.96875,
+      "acc4_correct": 0.24017857142857144,
+      "acc4_wrong": 0.2392857142857143
+    },
+    "indobertweet_acd": {
+      "agreement": 0.5375,
+      "acc4_correct": 0.8741071428571429,
+      "acc4_wrong": 0.5446428571428571
+    }
+  }
+}

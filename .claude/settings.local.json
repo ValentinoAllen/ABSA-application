@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/Users/valentinoallen/Projects/absa-shopee/.venv/bin/python -c \"from inference import load_predictor; load_predictor\\('IndoBERT \\(rekomendasi\\)'\\)\")",
+      "Bash(.venv/bin/python -c \"import torch, transformers; print\\('torch', torch.__version__\\); print\\('transformers', transformers.__version__\\); print\\('mps', getattr\\(torch.backends,'mps',None\\) and torch.backends.mps.is_available\\(\\)\\)\")"
+    ]
+  }
+}

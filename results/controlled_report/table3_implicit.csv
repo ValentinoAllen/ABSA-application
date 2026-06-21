@@ -1,0 +1,5 @@
+model,recall_explicit,n_explicit,recall_implicit,n_implicit
+TF-IDF + SVM,0.68,172,0.698,129
+TF-IDF + LR,0.791,172,0.775,129
+IndoBERT,0.907,172,0.899,129
+IndoBERTweet,0.895,172,0.876,129

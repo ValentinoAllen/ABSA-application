@@ -1,0 +1,74 @@
+[
+  {
+    "strategy": "weighted",
+    "lr": 2e-05,
+    "best_epoch": 4,
+    "val_combined": 0.760362164509915,
+    "val_acd_macro_f1": 0.8630516163827289,
+    "val_asc_macro_f1": 0.657672712637101,
+    "val_mentioned_precision": 0.7405247813411079,
+    "val_mentioned_recall": 0.8788927335640139,
+    "val_recall_implicit": 0.8629032258064516,
+    "val_recall_explicit": 0.8909090909090909
+  },
+  {
+    "strategy": "weighted",
+    "lr": 3e-05,
+    "best_epoch": 4,
+    "val_combined": 0.7954991905275911,
+    "val_acd_macro_f1": 0.8765951790145339,
+    "val_asc_macro_f1": 0.7144032020406483,
+    "val_mentioned_precision": 0.7737003058103975,
+    "val_mentioned_recall": 0.8754325259515571,
+    "val_recall_implicit": 0.8548387096774194,
+    "val_recall_explicit": 0.8909090909090909
+  },
+  {
+    "strategy": "weighted",
+    "lr": 5e-05,
+    "best_epoch": 4,
+    "val_combined": 0.7968022911336112,
+    "val_acd_macro_f1": 0.8805567830756543,
+    "val_asc_macro_f1": 0.7130477991915682,
+    "val_mentioned_precision": 0.7740963855421686,
+    "val_mentioned_recall": 0.889273356401384,
+    "val_recall_implicit": 0.8548387096774194,
+    "val_recall_explicit": 0.9151515151515152
+  },
+  {
+    "strategy": "subsample",
+    "lr": 2e-05,
+    "best_epoch": 4,
+    "val_combined": 0.7893488262570574,
+    "val_acd_macro_f1": 0.865800878520325,
+    "val_asc_macro_f1": 0.7128967739937897,
+    "val_mentioned_precision": 0.7331460674157303,
+    "val_mentioned_recall": 0.903114186851211,
+    "val_recall_implicit": 0.8951612903225806,
+    "val_recall_explicit": 0.9090909090909091
+  },
+  {
+    "strategy": "subsample",
+    "lr": 3e-05,
+    "best_epoch": 3,
+    "val_combined": 0.7955874738362774,
+    "val_acd_macro_f1": 0.8726129216695255,
+    "val_asc_macro_f1": 0.7185620260030292,
+    "val_mentioned_precision": 0.7478510028653295,
+    "val_mentioned_recall": 0.903114186851211,
+    "val_recall_implicit": 0.8790322580645161,
+    "val_recall_explicit": 0.9212121212121213
+  },
+  {
+    "strategy": "subsample",
+    "lr": 5e-05,
+    "best_epoch": 3,
+    "val_combined": 0.7932566543285214,
+    "val_acd_macro_f1": 0.8650804813252071,
+    "val_asc_macro_f1": 0.7214328273318358,
+    "val_mentioned_precision": 0.7298050139275766,
+    "val_mentioned_recall": 0.9065743944636678,
+    "val_recall_implicit": 0.8870967741935484,
+    "val_recall_explicit": 0.9212121212121213
+  }
+]

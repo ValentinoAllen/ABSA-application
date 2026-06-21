@@ -12,9 +12,7 @@ import pandas as pd
 import numpy as np
 from pathlib import Path
 
-# ─────────────────────────────────────────────
 # CONFIG
-# ─────────────────────────────────────────────
 RAW_DIR = Path("data/raw")
 PROCESSED_DIR = Path("data/processed")
 ANNOTATED_DIR = Path("data/annotated")
@@ -72,9 +70,7 @@ DATASETS = [
 ]
 
 
-# ─────────────────────────────────────────────
 # HELPERS
-# ─────────────────────────────────────────────
 def run_kaggle(args):
     try:
         result = subprocess.run(
@@ -159,9 +155,7 @@ def assign_categories(df):
     return categories
 
 
-# ─────────────────────────────────────────────
 # STEP 1 — SETUP
-# ─────────────────────────────────────────────
 print("\n" + "═" * 58)
 print("  ABSA Shopee · Fase 1 — Data Collection v3")
 print("  Kategori: Elektronik · Fashion · Rumah Tangga")
@@ -169,13 +163,11 @@ print("═" * 58)
 
 for d in [RAW_DIR, PROCESSED_DIR, ANNOTATED_DIR]:
     d.mkdir(parents=True, exist_ok=True)
-print("✅ Folders ready\n")
+print("Folders ready\n")
 
 
-# ─────────────────────────────────────────────
 # STEP 2 — KAGGLE DOWNLOAD
-# ─────────────────────────────────────────────
-print("📥 Downloading from Kaggle...")
+print("Downloading from Kaggle...")
 downloaded = []
 for ds in DATASETS:
     dest = RAW_DIR / ds["name"]
@@ -184,19 +176,17 @@ for ds in DATASETS:
     ok, err = run_kaggle(["datasets", "download", "-d", ds["slug"], "-p", str(dest), "--unzip"])
     if ok:
         files = list(dest.glob("**/*.csv"))
-        print(f"     ✅ {len(files)} file(s)")
+        print(f"     {len(files)} file(s)")
         downloaded.extend(files)
     else:
-        print(f"     ⚠️  Skipped: {err or 'unknown'}")
+        print(f"      Skipped: {err or 'unknown'}")
 
-print(f"\n✅ CSV files found: {len(downloaded)}\n")
+print(f"\nCSV files found: {len(downloaded)}\n")
 
 
-# ─────────────────────────────────────────────
 # STEP 3 — HUGGINGFACE FALLBACK
-# ─────────────────────────────────────────────
 hf_frames = []
-print("🤗 HuggingFace fallback datasets...")
+print("HuggingFace fallback datasets...")
 try:
     from datasets import load_dataset
 
@@ -215,32 +205,30 @@ try:
                     break
             df_hf["product_category"] = "fashion"
             hf_frames.append(df_hf)
-            print(f"     ✅ {split}: {len(df_hf)} rows")
+            print(f"     {split}: {len(df_hf)} rows")
     except Exception as e:
-        print(f"     ⚠️  {e}")
+        print(f"      {e}")
 
 except ImportError:
-    print("  ⚠️  datasets not installed")
+    print("   datasets not installed")
 
 print()
 
 
-# ─────────────────────────────────────────────
 # STEP 4 — COMBINE
-# ─────────────────────────────────────────────
-print("🔗 Combining sources...")
+print("Combining sources...")
 all_frames = []
 
 for csv_path in downloaded:
     df = load_csv_safe(csv_path)
     if df is None:
-        print(f"  ⚠️  Cannot parse: {csv_path.name}")
+        print(f"   Cannot parse: {csv_path.name}")
         continue
 
     review_col = detect_col(df, ["review", "ulasan", "text", "content", "komentar",
                                   "Review", "review_text", "Customer Review"])
     if review_col is None:
-        print(f"  ⚠️  No review col: {csv_path.name}")
+        print(f"   No review col: {csv_path.name}")
         continue
 
     rating_col = None
@@ -258,7 +246,7 @@ for csv_path in downloaded:
 
     all_frames.append(norm)
     cat_dist = norm["product_category"].value_counts().to_dict()
-    print(f"  ✅ {csv_path.name}: {len(norm)} rows | {cat_dist}")
+    print(f"  {csv_path.name}: {len(norm)} rows | {cat_dist}")
 
 for df_hf in hf_frames:
     review_col = detect_col(df_hf, ["review", "ulasan", "text", "content"])
@@ -273,17 +261,15 @@ for df_hf in hf_frames:
     all_frames.append(norm)
 
 if not all_frames:
-    print("\n❌ Tidak ada data berhasil dimuat.")
+    print("\nTidak ada data berhasil dimuat.")
     sys.exit(1)
 
 combined = pd.concat(all_frames, ignore_index=True)
 print(f"\n  Raw combined: {len(combined):,} rows")
 
 
-# ─────────────────────────────────────────────
 # STEP 5 — CLEAN
-# ─────────────────────────────────────────────
-print("\n🧹 Cleaning...")
+print("\nCleaning...")
 combined = combined[combined["review"].str.len() > 10]
 before = len(combined)
 combined = combined.drop_duplicates(subset=["review"])
@@ -295,11 +281,9 @@ print(f"\n  Rating distribution:\n{combined['rating'].value_counts().sort_index(
 print(f"\n  Category distribution:\n{combined['product_category'].value_counts().to_string()}")
 
 
-# ─────────────────────────────────────────────
 # STEP 6 — BALANCED SAMPLE (4500)
 # Balanced by BOTH rating AND category
-# ─────────────────────────────────────────────
-print(f"\n⚖️  Balanced sample ({TARGET_TOTAL} rows)...")
+print(f"\n Balanced sample ({TARGET_TOTAL} rows)...")
 
 # Target: 1500 per category, 300 per rating within each category
 TARGET_PER_CAT = TARGET_TOTAL // 3       # 1500
@@ -326,11 +310,11 @@ for cat in PRODUCT_CATEGORIES:
         sampled_frames.append(cat_df)
         print(f"  {cat}: {len(cat_df)} rows")
     else:
-        print(f"  ⚠️  {cat}: no data found, will use fallback distribution")
+        print(f"   {cat}: no data found, will use fallback distribution")
 
 if not sampled_frames:
     # Fallback: just sample from combined without category balance
-    print("  ⚠️  Category-balanced sampling failed, using simple balanced sample...")
+    print("   Category-balanced sampling failed, using simple balanced sample...")
     for r in range(1, 6):
         pool = combined[combined["rating"] == r]
         n = min(TARGET_PER_RATING, len(pool))
@@ -339,19 +323,17 @@ if not sampled_frames:
 
 full_dataset = pd.concat(sampled_frames, ignore_index=True)
 full_dataset = full_dataset.sample(frac=1, random_state=42).reset_index(drop=True)
-print(f"\n  ✅ Final dataset: {len(full_dataset):,} rows")
+print(f"\n  Final dataset: {len(full_dataset):,} rows")
 print(f"  Category dist: {full_dataset['product_category'].value_counts().to_dict()}")
 
 full_path = PROCESSED_DIR / "full_dataset.csv"
 full_dataset.to_csv(full_path, index=False)
-print(f"💾 Saved: {full_path}")
+print(f"Saved: {full_path}")
 
 
-# ─────────────────────────────────────────────
 # STEP 7 — ANNOTATION FILE (1500 rows)
 # 500 per category, 100 per rating per category
-# ─────────────────────────────────────────────
-print(f"\n📝 Annotation file ({ANNOTATE_SAMPLE} rows)...")
+print(f"\nAnnotation file ({ANNOTATE_SAMPLE} rows)...")
 
 ANNOTATE_PER_CAT = ANNOTATE_SAMPLE // 3      # 500
 ANNOTATE_PER_RATING = ANNOTATE_PER_CAT // 5  # 100
@@ -368,15 +350,15 @@ for cat in PRODUCT_CATEGORIES:
 to_annotate = pd.concat(annotate_frames, ignore_index=True)
 to_annotate = to_annotate.sample(frac=1, random_state=99).reset_index(drop=True)
 
-# ── Sentiment columns ─────────────────
+# Sentiment columns
 for col in ASPECT_COLUMNS:
     to_annotate[col] = "none"
 
-# ── Implicit flag columns ─────────────
+# Implicit flag columns
 for col in ASPECT_COLUMNS:
     to_annotate[f"{col}_implicit"] = False
 
-# ── Metadata ──────────────────────────
+# Metadata
 to_annotate["annotated"] = False
 to_annotate["annotated_at"] = ""
 to_annotate["notes"] = ""
@@ -384,17 +366,15 @@ to_annotate["notes"] = ""
 annotate_path = ANNOTATED_DIR / "to_annotate.xlsx"
 to_annotate.to_excel(annotate_path, index=False)
 
-print(f"💾 Saved: {annotate_path}")
+print(f"Saved: {annotate_path}")
 print(f"   Rows: {len(to_annotate)}")
 print(f"   Category dist: {to_annotate['product_category'].value_counts().to_dict()}")
 print(f"   Columns ({len(to_annotate.columns)}): {list(to_annotate.columns)}")
 
 
-# ─────────────────────────────────────────────
 # DONE
-# ─────────────────────────────────────────────
 print("\n" + "═" * 58)
-print("  ✅ Fase 1 selesai!")
+print("  Fase 1 selesai!")
 print("═" * 58)
 print(f"""
   Output:

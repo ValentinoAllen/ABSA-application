@@ -1,0 +1,117 @@
+{
+  "source": "computed_from_predictions",
+  "note": "report.json (acd_eval) hanya memuat ACD biner (mentioned/none) + ASC macro, tidak memuat P/R/F1 4-kelas; metrik ini dihitung langsung dari prediksi vs gold pada seluruh test set.",
+  "n_test": 1120,
+  "classes": [
+    "negative",
+    "neutral",
+    "positive",
+    "tidak_disebut"
+  ],
+  "metrics": {
+    "pred_svm": {
+      "negative": {
+        "precision": 0.671233,
+        "recall": 0.685315,
+        "f1": 0.678201,
+        "support": 143
+      },
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9
+      },
+      "positive": {
+        "precision": 0.754545,
+        "recall": 0.557047,
+        "f1": 0.640927,
+        "support": 149
+      },
+      "tidak_disebut": {
+        "precision": 0.893519,
+        "recall": 0.942613,
+        "f1": 0.917409,
+        "support": 819
+      }
+    },
+    "pred_lr": {
+      "negative": {
+        "precision": 0.583756,
+        "recall": 0.804196,
+        "f1": 0.676471,
+        "support": 143
+      },
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 9
+      },
+      "positive": {
+        "precision": 0.687943,
+        "recall": 0.651007,
+        "f1": 0.668966,
+        "support": 149
+      },
+      "tidak_disebut": {
+        "precision": 0.92545,
+        "recall": 0.879121,
+        "f1": 0.901691,
+        "support": 819
+      }
+    },
+    "pred_indobert": {
+      "negative": {
+        "precision": 0.655914,
+        "recall": 0.853147,
+        "f1": 0.741641,
+        "support": 143
+      },
+      "neutral": {
+        "precision": 0.285714,
+        "recall": 0.222222,
+        "f1": 0.25,
+        "support": 9
+      },
+      "positive": {
+        "precision": 0.698324,
+        "recall": 0.838926,
+        "f1": 0.762195,
+        "support": 149
+      },
+      "tidak_disebut": {
+        "precision": 0.96123,
+        "recall": 0.8779,
+        "f1": 0.917677,
+        "support": 819
+      }
+    },
+    "pred_indobertweet": {
+      "negative": {
+        "precision": 0.688235,
+        "recall": 0.818182,
+        "f1": 0.747604,
+        "support": 143
+      },
+      "neutral": {
+        "precision": 0.333333,
+        "recall": 0.222222,
+        "f1": 0.266667,
+        "support": 9
+      },
+      "positive": {
+        "precision": 0.714286,
+        "recall": 0.838926,
+        "f1": 0.771605,
+        "support": 149
+      },
+      "tidak_disebut": {
+        "precision": 0.955787,
+        "recall": 0.897436,
+        "f1": 0.925693,
+        "support": 819
+      }
+    }
+  }
+}

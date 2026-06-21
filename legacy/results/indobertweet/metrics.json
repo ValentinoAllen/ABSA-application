@@ -1,0 +1,215 @@
+{
+  "test": {
+    "overall_macro_f1": 0.7006795637790026,
+    "overall_micro_f1": 0.893687707641196,
+    "avg_macro_per_aspect": 0.8042646603182216,
+    "per_aspect": {
+      "kualitas_produk": {
+        "task_type": "ternary",
+        "n_samples": 161,
+        "macro_f1": 0.6745119503740193,
+        "micro_f1": 0.8819875776397516,
+        "per_class_f1": {
+          "negatif": 0.9047619047619048,
+          "netral": 0.2222222222222222,
+          "positif": 0.896551724137931
+        },
+        "per_class_precision": {
+          "negatif": 0.8735632183908046,
+          "netral": 0.3333333333333333,
+          "positif": 0.9154929577464789
+        },
+        "per_class_recall": {
+          "negatif": 0.9382716049382716,
+          "netral": 0.16666666666666666,
+          "positif": 0.8783783783783784
+        },
+        "per_class_support": {
+          "negatif": 81,
+          "netral": 6,
+          "positif": 74
+        },
+        "confusion_matrix": [
+          [
+            76,
+            2,
+            3
+          ],
+          [
+            2,
+            1,
+            3
+          ],
+          [
+            9,
+            0,
+            65
+          ]
+        ],
+        "confusion_labels": [
+          "negatif",
+          "netral",
+          "positif"
+        ]
+      },
+      "harga": {
+        "task_type": "ternary",
+        "n_samples": 10,
+        "macro_f1": 0.5424242424242425,
+        "micro_f1": 0.6,
+        "per_class_f1": {
+          "negatif": 0.5,
+          "netral": 0.4,
+          "positif": 0.7272727272727273
+        },
+        "per_class_precision": {
+          "negatif": 0.5,
+          "netral": 0.5,
+          "positif": 0.6666666666666666
+        },
+        "per_class_recall": {
+          "negatif": 0.5,
+          "netral": 0.3333333333333333,
+          "positif": 0.8
+        },
+        "per_class_support": {
+          "negatif": 2,
+          "netral": 3,
+          "positif": 5
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            4
+          ]
+        ],
+        "confusion_labels": [
+          "negatif",
+          "netral",
+          "positif"
+        ]
+      },
+      "pengiriman": {
+        "task_type": "binary",
+        "n_samples": 46,
+        "macro_f1": 0.85625,
+        "micro_f1": 0.8695652173913043,
+        "per_class_f1": {
+          "negatif": 0.8125,
+          "positif": 0.9
+        },
+        "per_class_precision": {
+          "negatif": 0.8125,
+          "positif": 0.9
+        },
+        "per_class_recall": {
+          "negatif": 0.8125,
+          "positif": 0.9
+        },
+        "per_class_support": {
+          "negatif": 16,
+          "positif": 30
+        },
+        "confusion_matrix": [
+          [
+            13,
+            3
+          ],
+          [
+            3,
+            27
+          ]
+        ],
+        "confusion_labels": [
+          "negatif",
+          "positif"
+        ]
+      },
+      "layanan_penjual": {
+        "task_type": "binary",
+        "n_samples": 58,
+        "macro_f1": 0.9481371087928465,
+        "micro_f1": 0.9482758620689655,
+        "per_class_f1": {
+          "negatif": 0.9454545454545454,
+          "positif": 0.9508196721311475
+        },
+        "per_class_precision": {
+          "negatif": 0.9285714285714286,
+          "positif": 0.9666666666666667
+        },
+        "per_class_recall": {
+          "negatif": 0.9629629629629629,
+          "positif": 0.9354838709677419
+        },
+        "per_class_support": {
+          "negatif": 27,
+          "positif": 31
+        },
+        "confusion_matrix": [
+          [
+            26,
+            1
+          ],
+          [
+            2,
+            29
+          ]
+        ],
+        "confusion_labels": [
+          "negatif",
+          "positif"
+        ]
+      },
+      "kemasan": {
+        "task_type": "binary",
+        "n_samples": 26,
+        "macro_f1": 1.0,
+        "micro_f1": 1.0,
+        "per_class_f1": {
+          "negatif": 1.0,
+          "positif": 1.0
+        },
+        "per_class_precision": {
+          "negatif": 1.0,
+          "positif": 1.0
+        },
+        "per_class_recall": {
+          "negatif": 1.0,
+          "positif": 1.0
+        },
+        "per_class_support": {
+          "negatif": 17,
+          "positif": 9
+        },
+        "confusion_matrix": [
+          [
+            17,
+            0
+          ],
+          [
+            0,
+            9
+          ]
+        ],
+        "confusion_labels": [
+          "negatif",
+          "positif"
+        ]
+      }
+    }
+  },
+  "best_val_macro_f1": 0.7707017751160365,
+  "best_lr": 5e-05
+}

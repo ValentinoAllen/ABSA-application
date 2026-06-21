@@ -58,7 +58,7 @@ N = len(test)
 print(f"TEST rows={N}  gold-mentioned={int(GOLD_MEN.sum())}  none={int((~GOLD_MEN).sum())}  implicit(mentioned)={int((GOLD_MEN&IMPL).sum())}")
 
 
-# ---------------- predictors ----------------
+# predictors
 @torch.no_grad()
 def bert_predict(model_dir: Path, id2: Dict, sb_override=None):
     tok = AutoTokenizer.from_pretrained(str(model_dir / "tokenizer") if (model_dir / "tokenizer").exists() else str(model_dir / "best_model"))
@@ -88,7 +88,7 @@ def tfidf_predict(model_dir: Path, suffix: str):
     return out.astype(str)
 
 
-# ---------------- metrics ----------------
+# metrics
 def acd_block(pred) -> Dict:
     pred_men = pred != NONE
     p, r, f, _ = precision_recall_fscore_support(GOLD_MEN.astype(int), pred_men.astype(int),
@@ -148,7 +148,7 @@ def aspect_shuffle(model_dir, id2):
             "acc4_correct": float((pc == GOLD).mean()), "acc4_wrong": float((pw == GOLD).mean())}
 
 
-# ---------------- run models ----------------
+# run models
 print("\n[predict] models ...")
 PRED = {}
 PRED["indobert_acd"] = bert_predict(ROOT / "models/indobert_acd", ID2_4)
@@ -161,7 +161,7 @@ PRED["indobertweet_old"] = bert_predict(ROOT / "models/indobertweet", ID2_3)
 
 NEW_MODELS = ["indobert_acd", "indobertweet_acd", "svm_acd", "lr_acd"]
 
-# ===== 1) ACD (lead mentioned-class) =====
+# 1) ACD (lead mentioned-class)
 print("\n" + "="*92)
 print("1) ACD — PIMPIN dgn mentioned-class P/R/F1 + recall eksplisit/implisit (test penuh)")
 print("="*92)
@@ -180,7 +180,7 @@ for m in NEW_MODELS:
         cells.append(f"{pa['men_F1']:.2f}(R{pa['recall_impl'] if pa['recall_impl']==pa['recall_impl'] else 0:.2f})")
     print(f"{m:16s} " + " ".join(f"{c:>14s}" for c in cells))
 
-# ===== 2) Baselines regime 4-kelas =====
+# 2) Baselines regime 4-kelas
 print("\n" + "="*92)
 print("2) BASELINE regime 4-kelas (test penuh, incl none) — model HARUS kalahkan keduanya")
 print("="*92)
@@ -204,7 +204,7 @@ for k in ["always_none", "majority_sentiment(oracle)"] + NEW_MODELS:
     mrec = float(((mr != NONE) & GOLD_MEN).sum() / max(GOLD_MEN.sum(), 1))
     print(f"{k:28s} {base[k]['acc']:.3f}   {base[k]['macro_f1_4class']:.3f}          {mrec:.3f}")
 
-# ===== 3) ASC apple-to-apple (gold-mentioned 301, identik) =====
+# 3) ASC apple-to-apple (gold-mentioned 301, identik)
 print("\n" + "="*92)
 print("3) ASC apple-to-apple pada gold-mentioned IDENTIK (301) — baru 4-kelas vs lama 3-kelas")
 print("="*92)
@@ -223,7 +223,7 @@ for m in ["indobert_acd", "indobertweet_acd", "svm_acd", "lr_acd"]:
     tot = sum(asc[m]["per_aspect"][a]["pred_none"] for a in asc[m]["per_aspect"])
     print(f"   {m:16s} pred_none_on_mentioned={tot} / {int(GOLD_MEN.sum())}")
 
-# ===== 4) ASC pada baris implisit =====
+# 4) ASC pada baris implisit
 print("\n" + "="*92)
 print("4) ASC pada gold-mentioned & is_implicit=True (deteksi+klasifikasi implisit)")
 print("="*92)
@@ -233,7 +233,7 @@ print(f"{'model':18s} avg_ASC_macroF1(implisit)")
 for m in ["indobert_old", "indobert_acd", "indobertweet_old", "indobertweet_acd", "svm_acd", "lr_acd"]:
     print(f"  {m:18s} {asc_impl[m]['avg_asc_macro_f1']:.4f}")
 
-# ===== 5) consistent vs mixed + aspect-shuffle =====
+# 5) consistent vs mixed + aspect-shuffle
 print("\n" + "="*92)
 print("5) consistent vs mixed (akurasi pada gold-mentioned) + aspect-shuffle (BERT)")
 print("="*92)
@@ -267,4 +267,4 @@ report = {"n_test": int(N), "n_mentioned": int(GOLD_MEN.sum()),
           "aspect_shuffle": shuf}
 with open(OUT / "report.json", "w") as f:
     json.dump(report, f, indent=2)
-print(f"\n✅ Report → {OUT/'report.json'}")
+print(f"\nReport → {OUT/'report.json'}")

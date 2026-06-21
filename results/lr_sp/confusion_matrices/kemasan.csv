@@ -1,0 +1,4 @@
+,pred_negative,pred_positive,pred_tidak_disebut
+gold_negative,3,0,14
+gold_positive,0,6,3
+gold_tidak_disebut,17,17,164

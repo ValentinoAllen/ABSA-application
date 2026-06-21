@@ -1,0 +1,7 @@
+pair,n_4class,p_4class,test,n_asc,p_asc,sig_asc
+TF-IDF + SVM vs TF-IDF + LR,1120,2.51e-11,chi2_cc,301,0.000178,yes
+TF-IDF + SVM vs IndoBERT,1120,2.43e-08,chi2_cc,301,4.61e-13,yes
+TF-IDF + SVM vs IndoBERTweet,1120,4.51e-11,chi2_cc,301,2.08e-11,yes
+TF-IDF + LR vs IndoBERT,1120,6.19e-24,chi2_cc,301,7e-08,yes
+TF-IDF + LR vs IndoBERTweet,1120,6.56e-27,chi2_cc,301,4.02e-06,yes
+IndoBERT vs IndoBERTweet,1120,0.127,chi2_cc,301,0.359,no

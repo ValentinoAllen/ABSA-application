@@ -1,0 +1,14 @@
+{
+  "val": {
+    "agreement_correct_vs_wrong": 0.5412926391382405,
+    "acc4_correct": 0.8779174147217235,
+    "acc4_wrong": 0.552064631956912,
+    "n_rows": 1114
+  },
+  "test": {
+    "agreement_correct_vs_wrong": 0.5133928571428571,
+    "acc4_correct": 0.8642857142857143,
+    "acc4_wrong": 0.5276785714285714,
+    "n_rows": 1120
+  }
+}

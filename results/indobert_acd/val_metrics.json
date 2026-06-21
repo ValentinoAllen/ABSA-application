@@ -1,0 +1,97 @@
+{
+  "acd": {
+    "mentioned_precision": 0.7478753541076487,
+    "mentioned_recall": 0.9134948096885813,
+    "mentioned_f1": 0.822429906542056,
+    "none_precision": 0.9671484888304862,
+    "none_recall": 0.8921212121212121,
+    "none_f1": 0.9281210592686002,
+    "macro_f1": 0.8752754829053282,
+    "confusion_mentioned_none": [
+      [
+        264,
+        25
+      ],
+      [
+        89,
+        736
+      ]
+    ],
+    "recall_explicit": 0.9272727272727272,
+    "n_explicit": 165,
+    "recall_implicit": 0.8951612903225806,
+    "n_implicit": 124
+  },
+  "acd_per_aspect": {
+    "kualitas_produk": {
+      "mentioned_f1": 0.8664850136239782,
+      "mentioned_recall": 0.9875776397515528,
+      "mentioned_precision": 0.7718446601941747,
+      "n_mentioned": 161,
+      "n_total": 223
+    },
+    "harga": {
+      "mentioned_f1": 0.6842105263157895,
+      "mentioned_recall": 0.8666666666666667,
+      "mentioned_precision": 0.5652173913043478,
+      "n_mentioned": 15,
+      "n_total": 223
+    },
+    "pengiriman": {
+      "mentioned_f1": 0.7692307692307693,
+      "mentioned_recall": 0.813953488372093,
+      "mentioned_precision": 0.7291666666666666,
+      "n_mentioned": 43,
+      "n_total": 223
+    },
+    "layanan_penjual": {
+      "mentioned_f1": 0.8,
+      "mentioned_recall": 0.8837209302325582,
+      "mentioned_precision": 0.7307692307692307,
+      "n_mentioned": 43,
+      "n_total": 222
+    },
+    "kemasan": {
+      "mentioned_f1": 0.7450980392156863,
+      "mentioned_recall": 0.7037037037037037,
+      "mentioned_precision": 0.7916666666666666,
+      "n_mentioned": 27,
+      "n_total": 223
+    }
+  },
+  "asc_macro_f1": 0.7351516196528437,
+  "asc_per_aspect": {
+    "kualitas_produk": {
+      "macro_f1": 0.7140009113693324,
+      "n_mentioned": 161,
+      "gated_acc": 0.9056603773584906,
+      "pred_none_on_mentioned": 2
+    },
+    "harga": {
+      "macro_f1": 0.4166666666666667,
+      "n_mentioned": 15,
+      "gated_acc": 0.6153846153846154,
+      "pred_none_on_mentioned": 2
+    },
+    "pengiriman": {
+      "macro_f1": 0.837962962962963,
+      "n_mentioned": 43,
+      "gated_acc": 0.9714285714285714,
+      "pred_none_on_mentioned": 8
+    },
+    "layanan_penjual": {
+      "macro_f1": 0.912484700122399,
+      "n_mentioned": 43,
+      "gated_acc": 0.9736842105263158,
+      "pred_none_on_mentioned": 5
+    },
+    "kemasan": {
+      "macro_f1": 0.7946428571428572,
+      "n_mentioned": 27,
+      "gated_acc": 1.0,
+      "pred_none_on_mentioned": 8
+    }
+  },
+  "overall_macro_f1_4class": 0.6667854064788853,
+  "val_combined": 0.8052135512790859
+}

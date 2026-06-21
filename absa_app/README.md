@@ -45,7 +45,7 @@ absa_app/
    streamlit run absa_app/app/streamlit_app.py
    ```
 
-## ✅ Checklist integrasi (verifikasi 4 hal ini)
+## Checklist integrasi (verifikasi 4 hal ini)
 
 Kode ini dibangun dari struktur proyek yang sudah ada, tetapi karena model
 hasil training ada di mesin Anda, **konfirmasikan 4 titik berikut** sebelum demo:

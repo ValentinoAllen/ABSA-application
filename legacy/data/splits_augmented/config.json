@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-05-26T10:32:11",
+  "random_state": 42,
+  "aspect_config": {
+    "kualitas_produk": {
+      "thresh": 0.85,
+      "agg": "max"
+    },
+    "harga": {
+      "thresh": 0.8,
+      "agg": "max"
+    },
+    "pengiriman": {
+      "thresh": 0.85,
+      "agg": "min"
+    },
+    "layanan_penjual": {
+      "thresh": 0.85,
+      "agg": "min"
+    },
+    "kemasan": {
+      "thresh": 0.85,
+      "agg": "min"
+    }
+  },
+  "skip_neutral_for_ternary": true,
+  "ternary_aspects": [
+    "harga",
+    "kualitas_produk"
+  ],
+  "binary_aspects": [
+    "kemasan",
+    "layanan_penjual",
+    "pengiriman"
+  ],
+  "splits_summary": {
+    "train_total_rows": 4742,
+    "train_manual_rows": 1373,
+    "train_pseudo_rows": 3369,
+    "val_rows": 277,
+    "test_rows": 305
+  },
+  "notes": "Pseudo-label dihasilkan via cross-model agreement (LR \u2229 SVM v2). Aggregation confidence per aspek: MIN untuk aspek reliable (pengiriman, layanan_penjual, kemasan; minta dua model sama-sama confident); MAX untuk aspek lemah (kualitas_produk, harga; cukup satu model confident karena agreement sudah jadi gate). Val dan test set TIDAK mengandung pseudo-label \u2014 keduanya murni anotasi manual untuk evaluasi yang fair."
+}

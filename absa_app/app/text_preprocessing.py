@@ -29,9 +29,7 @@ try:
 except ImportError:  # pragma: no cover
     _HAS_EMOJI = False
 
-# ---------------------------------------------------------------------------
-# (Opsional) coba pakai preprocessing asli milik proyek
-# ---------------------------------------------------------------------------
+# Coba pakai preprocessing asli milik proyek agar inferensi identik dengan training.
 _PROJECT_PREPROCESS = None
 try:  # pragma: no cover - tergantung lingkungan lokal
     import sys
@@ -44,9 +42,7 @@ except Exception:
     _PROJECT_PREPROCESS = None
 
 
-# ---------------------------------------------------------------------------
 # Kamus slang
-# ---------------------------------------------------------------------------
 DEFAULT_SLANG: Dict[str, str] = {
     "mantul": "bagus",
     "mantap": "bagus",
@@ -103,9 +99,7 @@ def load_slang_dict(path: Optional[str] = None) -> Dict[str, str]:
     return merged
 
 
-# ---------------------------------------------------------------------------
-# Langkah-langkah
-# ---------------------------------------------------------------------------
+# Langkah-langkah preprocessing
 _URL_RE = re.compile(r"http\S+|www\.\S+")
 _MENTION_RE = re.compile(r"@\w+")
 _HASHTAG_RE = re.compile(r"#\w+")
@@ -126,17 +120,16 @@ def _extract_emoji(text: str) -> str:
 def _fallback_preprocess(text: str, slang: Dict[str, str]) -> str:
     if not isinstance(text, str):
         return ""
-    text = text.lower()                       # 1. lowercase
-    text = _extract_emoji(text)               # 2. emoji -> token
-    text = _URL_RE.sub(" ", text)             # 3. URL
-    text = _MENTION_RE.sub(" ", text)         #    mention
-    text = _HASHTAG_RE.sub(" ", text)         #    hashtag
-    text = _NON_ALNUM_RE.sub(" ", text)       # 4. non-alfanumerik
-    text = _REPEAT_RE.sub(r"\1\1", text)      # 5. reduksi karakter berulang
-    # 6. normalisasi slang (per token)
+    text = text.lower()
+    text = _extract_emoji(text)
+    text = _URL_RE.sub(" ", text)
+    text = _MENTION_RE.sub(" ", text)
+    text = _HASHTAG_RE.sub(" ", text)
+    text = _NON_ALNUM_RE.sub(" ", text)
+    text = _REPEAT_RE.sub(r"\1\1", text)
     tokens = [slang.get(tok, tok) for tok in text.split()]
     text = " ".join(tokens)
-    text = _WS_RE.sub(" ", text).strip()      # rapikan spasi
+    text = _WS_RE.sub(" ", text).strip()
     return text
 
 

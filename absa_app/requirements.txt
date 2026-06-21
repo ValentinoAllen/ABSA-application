@@ -1,7 +1,11 @@
-streamlit>=1.36
-plotly>=5.22
-torch>=2.2
-transformers>=4.40
-scikit-learn>=1.3
-emoji>=2.10
-numpy>=1.24
+# Runtime subset for the Streamlit app only.
+# For the full project (training + evaluation) use the root requirements.txt.
+streamlit==1.56.0
+plotly==6.7.0
+torch==2.11.0
+transformers==5.4.0
+scikit-learn==1.8.0
+pandas==3.0.2
+numpy==2.4.4
+joblib==1.5.3
+emoji==2.15.0

@@ -28,7 +28,7 @@ are statistically indistinguishable (McNemar, p = 0.13). Test-set figures (paper
 Research questions: **RQ1** lexical vs contextual; **RQ2** implicit-aspect detection via the
 sentence-pair format; **RQ3** cross-domain stability.
 
-## Repository structure
+## Repository structure.
 
 ```
 .
